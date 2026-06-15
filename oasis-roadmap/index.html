@@ -1,0 +1,958 @@
+<!DOCTYPE html>
+<html lang="en" data-branch="open">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>READY · PLAYER · ROADMAP — From the Cubicle to the OASIS</title>
+<meta name="description" content="A speculative planning instrument: projecting the trajectory from today's remote / credential economy to the OASIS world of Ready Player One — with competing companies and alternate paths at every phase." />
+<style>
+/* ============================================================
+   READY PLAYER ROADMAP
+   A single-file, offline-first futurism planning instrument.
+   Aesthetic: OASIS / retro-future neon over deep space.
+   ============================================================ */
+:root{
+  --space:#05060f;
+  --space-2:#0a0d20;
+  --panel:rgba(140,170,255,0.05);
+  --panel-2:rgba(140,170,255,0.08);
+  --line:rgba(140,180,255,0.14);
+  --line-strong:rgba(140,180,255,0.30);
+  --ink:#e9eeff;
+  --ink-dim:rgba(233,238,255,0.62);
+  --ink-faint:rgba(233,238,255,0.36);
+  --cyan:#33f0ff;
+  --magenta:#ff2bd6;
+  --amber:#ffc24b;
+  --green:#54f5a6;
+  --violet:#9b7bff;
+  --red:#ff5d6c;
+  --glow-cyan:0 0 18px rgba(51,240,255,0.45);
+  --glow-mag:0 0 18px rgba(255,43,214,0.40);
+  --radius:14px;
+  --mono:'JetBrains Mono',ui-monospace,'SF Mono',Menlo,Consolas,monospace;
+  --sans:-apple-system,BlinkMacSystemFont,'Segoe UI',Inter,Roboto,Helvetica,Arial,sans-serif;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%}
+body{
+  font-family:var(--sans);
+  color:var(--ink);
+  background:
+    radial-gradient(1200px 700px at 80% -10%, rgba(255,43,214,0.10), transparent 60%),
+    radial-gradient(1100px 800px at 10% 0%, rgba(51,240,255,0.10), transparent 55%),
+    linear-gradient(180deg,#05060f 0%, #070a1a 40%, #04050c 100%);
+  background-attachment:fixed;
+  line-height:1.55;
+  overflow-x:hidden;
+  -webkit-font-smoothing:antialiased;
+}
+/* perspective grid horizon */
+body::before{
+  content:"";position:fixed;inset:auto 0 0 0;height:46vh;z-index:0;pointer-events:none;
+  background:
+    linear-gradient(transparent, rgba(51,240,255,0.06)),
+    repeating-linear-gradient(90deg, rgba(51,240,255,0.10) 0 1px, transparent 1px 64px),
+    repeating-linear-gradient(0deg, rgba(255,43,214,0.10) 0 1px, transparent 1px 64px);
+  transform:perspective(520px) rotateX(72deg);
+  transform-origin:bottom;
+  mask-image:linear-gradient(transparent, #000 70%);
+  opacity:.5;
+}
+/* scanline veil */
+body::after{
+  content:"";position:fixed;inset:0;z-index:9999;pointer-events:none;mix-blend-mode:overlay;opacity:.05;
+  background:repeating-linear-gradient(0deg, #fff 0 1px, transparent 1px 3px);
+}
+a{color:var(--cyan);text-decoration:none}
+.wrap{position:relative;z-index:1;max-width:1180px;margin:0 auto;padding:0 22px}
+.mono{font-family:var(--mono)}
+.tag{font-family:var(--mono);font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:var(--ink-faint)}
+
+/* ---------- Top bar ---------- */
+header.top{
+  position:sticky;top:0;z-index:50;
+  backdrop-filter:blur(12px);
+  background:linear-gradient(180deg, rgba(5,6,15,0.92), rgba(5,6,15,0.55));
+  border-bottom:1px solid var(--line);
+}
+.top .wrap{display:flex;align-items:center;gap:16px;height:60px}
+.brand{display:flex;align-items:center;gap:11px;font-family:var(--mono);font-weight:700;letter-spacing:.12em;font-size:14px}
+.brand .dot{width:11px;height:11px;border-radius:50%;background:var(--cyan);box-shadow:var(--glow-cyan);animation:pulse 2.4s infinite}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.35}}
+.brand b{color:var(--cyan)}
+.brand span{color:var(--magenta)}
+nav.top-nav{margin-left:auto;display:flex;gap:4px;flex-wrap:wrap}
+nav.top-nav a{
+  font-family:var(--mono);font-size:11.5px;letter-spacing:.08em;text-transform:uppercase;
+  color:var(--ink-dim);padding:7px 11px;border-radius:8px;border:1px solid transparent;transition:.15s;
+}
+nav.top-nav a:hover{color:var(--ink);border-color:var(--line);background:var(--panel)}
+
+/* branch toggle */
+.branch-toggle{display:flex;align-items:center;gap:8px;font-family:var(--mono);font-size:11px}
+.switch{position:relative;width:118px;height:30px;border:1px solid var(--line-strong);border-radius:30px;cursor:pointer;background:var(--panel);overflow:hidden;flex:none}
+.switch .knob{position:absolute;top:2px;left:2px;width:56px;height:24px;border-radius:30px;background:linear-gradient(120deg,var(--cyan),var(--green));box-shadow:var(--glow-cyan);transition:.25s cubic-bezier(.7,0,.2,1)}
+.switch .lbl{position:absolute;top:0;height:100%;display:flex;align-items:center;justify-content:center;width:50%;font-size:10px;letter-spacing:.1em;color:#04060e;font-weight:700;z-index:2;pointer-events:none}
+.switch .lbl.l{left:0}.switch .lbl.r{right:0;color:var(--ink-dim)}
+[data-branch="closed"] .switch .knob{transform:translateX(56px);background:linear-gradient(120deg,var(--magenta),var(--red));box-shadow:var(--glow-mag)}
+[data-branch="closed"] .switch .lbl.l{color:var(--ink-dim)}
+[data-branch="closed"] .switch .lbl.r{color:#1a0413}
+
+/* ---------- Hero ---------- */
+.hero{padding:78px 0 38px;text-align:center;position:relative}
+.hero .kicker{font-family:var(--mono);letter-spacing:.4em;font-size:12px;color:var(--cyan);text-transform:uppercase}
+.hero h1{
+  font-family:var(--mono);font-weight:800;line-height:1.02;margin:18px 0 10px;
+  font-size:clamp(34px,7vw,76px);letter-spacing:-.01em;
+  background:linear-gradient(110deg,#fff 10%, var(--cyan) 45%, var(--magenta) 90%);
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+  text-shadow:0 0 60px rgba(51,240,255,0.15);
+}
+.hero .sub{max-width:760px;margin:0 auto;color:var(--ink-dim);font-size:clamp(15px,2vw,18px)}
+.hero .meta{margin-top:26px;display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+.chip{font-family:var(--mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;padding:7px 12px;border:1px solid var(--line);border-radius:30px;color:var(--ink-dim);background:var(--panel)}
+.chip b{color:var(--cyan)}
+.cta-row{margin-top:30px;display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+.btn{font-family:var(--mono);font-size:12.5px;letter-spacing:.06em;text-transform:uppercase;border:1px solid var(--line-strong);background:var(--panel);color:var(--ink);padding:12px 20px;border-radius:10px;cursor:pointer;transition:.18s}
+.btn:hover{background:var(--panel-2);border-color:var(--cyan);box-shadow:var(--glow-cyan);color:#fff}
+.btn.primary{background:linear-gradient(120deg,rgba(51,240,255,.18),rgba(255,43,214,.18));border-color:var(--cyan)}
+
+/* ---------- Section frame ---------- */
+section{padding:54px 0;position:relative}
+.sec-head{display:flex;align-items:baseline;gap:14px;margin-bottom:26px;flex-wrap:wrap}
+.sec-head h2{font-family:var(--mono);font-size:clamp(22px,3.4vw,34px);letter-spacing:-.01em}
+.sec-head h2 .n{color:var(--cyan);margin-right:10px}
+.sec-head p{color:var(--ink-dim);max-width:560px;font-size:14.5px}
+.divider{height:1px;background:linear-gradient(90deg,transparent,var(--line-strong),transparent);margin:0 0 0}
+
+/* ---------- Timeline rail ---------- */
+.rail{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin:8px 0 4px}
+.rail .stop{position:relative;text-align:left;border:1px solid var(--line);background:var(--panel);border-radius:12px;padding:14px 14px 16px;cursor:pointer;transition:.18s;overflow:hidden}
+.rail .stop::after{content:"";position:absolute;left:0;top:0;height:3px;width:100%;background:var(--accent,var(--cyan));opacity:.0;transition:.18s}
+.rail .stop:hover{border-color:var(--line-strong);background:var(--panel-2);transform:translateY(-3px)}
+.rail .stop.active{border-color:var(--accent,var(--cyan));box-shadow:0 0 0 1px var(--accent,var(--cyan)), 0 12px 30px rgba(0,0,0,.4)}
+.rail .stop.active::after{opacity:1}
+.rail .stop .ph{font-family:var(--mono);font-size:10px;letter-spacing:.18em;color:var(--ink-faint)}
+.rail .stop .er{font-family:var(--mono);font-weight:700;font-size:15px;margin:6px 0 3px;color:var(--accent,var(--cyan))}
+.rail .stop .yr{font-family:var(--mono);font-size:11px;color:var(--ink-dim)}
+.rail .stop .pin{position:absolute;right:10px;top:10px;width:8px;height:8px;border-radius:50%;background:var(--accent,var(--cyan));box-shadow:0 0 10px var(--accent,var(--cyan))}
+
+/* ---------- Phase detail ---------- */
+.phase{display:grid;grid-template-columns:1.05fr .95fr;gap:26px;align-items:start;margin-top:26px}
+.phase .art{border:1px solid var(--line);border-radius:var(--radius);background:linear-gradient(180deg,rgba(255,255,255,.02),rgba(0,0,0,.25));overflow:hidden;position:relative;min-height:280px}
+.phase .art svg{display:block;width:100%;height:auto}
+.phase .art .cap{position:absolute;left:14px;bottom:12px;font-family:var(--mono);font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-faint)}
+.phase .body .era{font-family:var(--mono);font-size:clamp(22px,3vw,30px);font-weight:800;color:var(--accent,var(--cyan));letter-spacing:-.01em}
+.phase .body .yr{font-family:var(--mono);font-size:12px;letter-spacing:.16em;color:var(--ink-faint);text-transform:uppercase}
+.phase .body .thesis{margin:14px 0 18px;font-size:16px;color:var(--ink)}
+.lead{color:var(--ink-dim);font-size:14.5px}
+
+.block{border:1px solid var(--line);border-radius:12px;background:var(--panel);padding:16px;margin-top:14px}
+.block h4{font-family:var(--mono);font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--ink-faint);margin-bottom:9px;display:flex;align-items:center;gap:8px}
+.block h4 .ic{width:7px;height:7px;border-radius:2px;background:var(--accent,var(--cyan));box-shadow:0 0 8px var(--accent,var(--cyan))}
+.dominant{border-color:var(--line-strong);background:linear-gradient(180deg,var(--panel-2),var(--panel))}
+.dominant .name{font-family:var(--mono);font-weight:700;font-size:16px;color:#fff;margin-bottom:4px}
+.dominant .name em{font-style:normal;color:var(--accent,var(--cyan))}
+.alts{display:grid;gap:8px;margin-top:10px}
+.alt{display:flex;gap:10px;align-items:flex-start;font-size:13.5px;color:var(--ink-dim)}
+.alt .ax{font-family:var(--mono);color:var(--amber);flex:none;font-size:12px;margin-top:1px}
+
+/* rivals grid */
+.rivals{display:grid;grid-template-columns:repeat(auto-fill,minmax(168px,1fr));gap:10px;margin-top:8px}
+.rival{border:1px solid var(--line);border-radius:10px;background:var(--panel);padding:11px 12px;transition:.16s;cursor:default}
+.rival:hover{border-color:var(--line-strong);background:var(--panel-2);transform:translateY(-2px)}
+.rival .rn{font-family:var(--mono);font-weight:700;font-size:13px;color:#fff;display:flex;align-items:center;justify-content:space-between;gap:6px}
+.rival .badge{font-family:var(--mono);font-size:8.5px;letter-spacing:.12em;padding:2px 6px;border-radius:20px;flex:none}
+.badge.real{color:var(--green);border:1px solid rgba(84,245,166,.4);background:rgba(84,245,166,.08)}
+.badge.spec{color:var(--violet);border:1px solid rgba(155,123,255,.4);background:rgba(155,123,255,.08)}
+.badge.gss{color:var(--cyan);border:1px solid rgba(51,240,255,.4);background:rgba(51,240,255,.08)}
+.badge.ioi{color:var(--red);border:1px solid rgba(255,93,108,.4);background:rgba(255,93,108,.08)}
+.rival .rnote{font-size:12px;color:var(--ink-dim);margin-top:6px}
+
+/* forces snapshot inside phase */
+.fsnap{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-top:10px}
+.fsnap .f{font-size:12.5px;color:var(--ink-dim)}
+.fsnap .f b{display:block;font-family:var(--mono);font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--accent,var(--cyan));margin-bottom:2px}
+
+/* ---------- Forces matrix ---------- */
+.matrix-scroll{overflow-x:auto;border:1px solid var(--line);border-radius:var(--radius);background:var(--panel)}
+table.matrix{border-collapse:collapse;width:100%;min-width:840px;font-size:12.5px}
+table.matrix th,table.matrix td{padding:12px 13px;text-align:left;vertical-align:top;border-bottom:1px solid var(--line)}
+table.matrix thead th{position:sticky;top:0;background:var(--space-2);font-family:var(--mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--cyan);z-index:2}
+table.matrix tbody th{font-family:var(--mono);font-size:11.5px;color:var(--amber);white-space:nowrap;background:rgba(255,194,75,.04);width:150px}
+table.matrix td{color:var(--ink-dim)}
+table.matrix tr:hover td{background:var(--panel)}
+
+/* ---------- The Fork ---------- */
+.fork{display:grid;grid-template-columns:1fr 56px 1fr;gap:0;align-items:stretch;margin-top:10px}
+.fork .side{border:1px solid var(--line);border-radius:var(--radius);padding:22px}
+.fork .gss{border-color:rgba(51,240,255,.4);background:linear-gradient(180deg,rgba(51,240,255,.08),transparent)}
+.fork .ioi{border-color:rgba(255,93,108,.4);background:linear-gradient(180deg,rgba(255,93,108,.08),transparent)}
+.fork .side h3{font-family:var(--mono);font-size:18px;margin-bottom:4px}
+.fork .gss h3{color:var(--cyan)}.fork .ioi h3{color:var(--red)}
+.fork .side .who{font-family:var(--mono);font-size:11px;color:var(--ink-faint);letter-spacing:.08em;text-transform:uppercase;margin-bottom:14px}
+.fork ul{list-style:none;display:grid;gap:9px}
+.fork li{font-size:13.5px;color:var(--ink-dim);padding-left:18px;position:relative}
+.fork li::before{content:"▸";position:absolute;left:0;top:0}
+.fork .gss li::before{color:var(--cyan)}.fork .ioi li::before{color:var(--red)}
+.fork .vs{display:flex;align-items:center;justify-content:center;font-family:var(--mono);font-weight:800;color:var(--ink-faint);font-size:14px}
+.fork .vs span{writing-mode:vertical-rl;letter-spacing:.3em}
+.fork .real{margin-top:16px;font-family:var(--mono);font-size:10.5px;color:var(--ink-faint);letter-spacing:.06em;border-top:1px dashed var(--line);padding-top:10px}
+
+/* ---------- Canon anchors ---------- */
+.canon{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px}
+.canon .c{border:1px solid var(--line);border-radius:12px;background:var(--panel);padding:15px}
+.canon .c .term{font-family:var(--mono);font-weight:700;color:var(--magenta);font-size:14px}
+.canon .c .real{font-size:9.5px;font-family:var(--mono);letter-spacing:.1em;color:var(--ink-faint);text-transform:uppercase;margin:7px 0 4px}
+.canon .c p{font-size:13px;color:var(--ink-dim)}
+
+/* ---------- Planner ---------- */
+.planner{border:1px solid var(--line-strong);border-radius:var(--radius);background:linear-gradient(180deg,var(--panel-2),var(--panel));padding:22px}
+.slot{display:grid;grid-template-columns:200px 1fr;gap:16px;padding:16px 0;border-bottom:1px solid var(--line);align-items:start}
+.slot:last-of-type{border-bottom:none}
+.slot .label{font-family:var(--mono)}
+.slot .label .t{font-weight:700;color:#fff;font-size:14px}
+.slot .label .d{font-size:11.5px;color:var(--ink-faint);margin-top:4px;font-family:var(--sans)}
+.slot .controls{display:grid;gap:10px}
+.slot select,.slot input[type=text],.slot textarea{
+  width:100%;font-family:var(--mono);font-size:13px;color:var(--ink);background:var(--space-2);
+  border:1px solid var(--line);border-radius:9px;padding:10px 11px;transition:.15s;resize:vertical;
+}
+.slot select:focus,.slot input:focus,.slot textarea:focus{outline:none;border-color:var(--cyan);box-shadow:var(--glow-cyan)}
+.lean{display:flex;gap:6px;flex-wrap:wrap}
+.lean button{font-family:var(--mono);font-size:11px;padding:6px 12px;border-radius:20px;border:1px solid var(--line);background:var(--panel);color:var(--ink-dim);cursor:pointer;transition:.15s}
+.lean button.on[data-lean=open]{color:#04060e;background:var(--cyan);border-color:var(--cyan)}
+.lean button.on[data-lean=mixed]{color:#04060e;background:var(--amber);border-color:var(--amber)}
+.lean button.on[data-lean=closed]{color:#fff;background:var(--red);border-color:var(--red)}
+.conf{display:flex;align-items:center;gap:10px;font-family:var(--mono);font-size:11px;color:var(--ink-dim)}
+.conf input[type=range]{flex:1;accent-color:var(--cyan)}
+.planner-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:20px}
+.scenario{margin-top:22px;border:1px dashed var(--line-strong);border-radius:12px;padding:18px;background:var(--space-2);display:none}
+.scenario.show{display:block}
+.scenario h3{font-family:var(--mono);color:var(--cyan);font-size:15px;margin-bottom:6px;display:flex;align-items:center;gap:10px}
+.scenario .verdict{font-family:var(--mono);font-size:11px;padding:4px 10px;border-radius:20px}
+.scenario p{font-size:14px;color:var(--ink-dim);margin-top:10px}
+.scenario .grid{display:grid;gap:8px;margin-top:14px}
+.scenario .row{display:grid;grid-template-columns:190px 1fr;gap:12px;font-size:13px;padding:8px 0;border-top:1px solid var(--line)}
+.scenario .row .k{font-family:var(--mono);color:var(--amber);font-size:11.5px}
+.scenario .row .v b{color:#fff}
+.scenario .note{font-size:12px;color:var(--ink-faint);font-style:italic;margin-top:3px}
+
+/* ---------- Footer ---------- */
+footer{border-top:1px solid var(--line);margin-top:50px;padding:34px 0 60px;color:var(--ink-faint);font-size:12.5px}
+footer .wrap{display:flex;gap:20px;flex-wrap:wrap;justify-content:space-between;align-items:center}
+footer .mono{font-size:11px;letter-spacing:.08em}
+
+/* ---------- responsive ---------- */
+@media(max-width:880px){
+  .phase{grid-template-columns:1fr}
+  .rail{grid-template-columns:repeat(2,1fr)}
+  .fork{grid-template-columns:1fr}
+  .fork .vs{padding:8px 0}.fork .vs span{writing-mode:horizontal-tb}
+  .slot{grid-template-columns:1fr}
+  .scenario .row{grid-template-columns:1fr}
+  nav.top-nav{display:none}
+}
+@media print{
+  body{background:#fff;color:#000}
+  body::before,body::after,header.top,.cta-row,.branch-toggle,.planner-actions,.btn{display:none!important}
+  *{color:#000!important;box-shadow:none!important}
+  .scenario{display:block!important;border:1px solid #999}
+}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <div class="brand"><span class="dot"></span> READY·PLAYER·<b>ROADMAP</b></div>
+    <nav class="top-nav">
+      <a href="#premise">Premise</a>
+      <a href="#timeline">Timeline</a>
+      <a href="#forces">Forces</a>
+      <a href="#fork">The Fork</a>
+      <a href="#canon">Canon</a>
+      <a href="#planner">Planner</a>
+    </nav>
+    <div class="branch-toggle">
+      <div class="switch" id="branchSwitch" title="Toggle optimistic (open / GSS) vs pessimistic (closed / IOI) framing">
+        <div class="knob"></div>
+        <div class="lbl l">OPEN</div>
+        <div class="lbl r">CLOSED</div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<!-- ====================== HERO ====================== -->
+<div class="hero">
+  <div class="wrap">
+    <div class="kicker">A speculative planning instrument · 2010 → 2045</div>
+    <h1>From the Cubicle<br>to the OASIS</h1>
+    <p class="sub">Projecting the line from the world we actually live in — remote-by-default work, certifications eating the degree, AI compressing skill — toward the immersive society of <em>Ready Player One</em>. Five phases. Every phase has a dominant trajectory, alternate paths, and rival companies, because a healthy economy is never a monopoly.</p>
+    <div class="meta">
+      <span class="chip"><b>5</b> PHASES</span>
+      <span class="chip"><b>6</b> CONTESTED THRONES</span>
+      <span class="chip"><b>40+</b> COMPANIES</span>
+      <span class="chip">OPEN <b>vs</b> CLOSED</span>
+    </div>
+    <div class="cta-row">
+      <button class="btn primary" onclick="document.getElementById('timeline').scrollIntoView({behavior:'smooth'})">▶ Walk the timeline</button>
+      <button class="btn" onclick="document.getElementById('planner').scrollIntoView({behavior:'smooth'})">⚙ Build your scenario</button>
+    </div>
+  </div>
+</div>
+
+<!-- ====================== PREMISE ====================== -->
+<section id="premise">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2><span class="n">00</span>The Premise</h2>
+      <p>Three forces already moving in the real world, extended to their conclusion.</p>
+    </div>
+    <div class="divider"></div>
+    <div class="rivals" style="margin-top:22px;grid-template-columns:repeat(auto-fill,minmax(280px,1fr))">
+      <div class="rival"><div class="rn">① Work left the building</div><div class="rnote">COVID forced the experiment; it stuck. Distributed-first stopped being a perk and became the org chart. The next step isn't video calls — it's a shared <em>place</em> that happens to be virtual.</div></div>
+      <div class="rival"><div class="rn">② The degree is unbundling</div><div class="rnote">Four years and six figures vs. a stackable certificate and a portfolio. Employers already drop degree requirements. The signal is migrating from <em>where you sat</em> to <em>what you can verifiably do</em>.</div></div>
+      <div class="rival"><div class="rn">③ AI compressed the clock</div><div class="rnote">Time-to-competence is collapsing. When an AI tutor can take you from zero to employable in a domain, the economics that justified the 4-year credential stop adding up — exactly the gap the OASIS fills.</div></div>
+    </div>
+    <p class="lead" style="margin-top:22px">Run those forward and you don't get "better Zoom." You get a persistent, immersive layer where people learn, earn, and live — which is the literal premise of the OASIS. In the book that layer is built by <b style="color:var(--cyan)">Gregarious Simulation Systems (GSS)</b> and nearly captured by <b style="color:var(--red)">Innovative Online Industries (IOI)</b>. This tool maps a realistic path there and names who might play each role — including the companies that don't exist yet.</p>
+  </div>
+</section>
+
+<!-- ====================== TIMELINE ====================== -->
+<section id="timeline">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2><span class="n">01</span>The Timeline</h2>
+      <p>Click a phase. Every phase shows its dominant company archetype, the alternate paths, and the rivals contesting it.</p>
+    </div>
+    <div class="rail" id="rail"></div>
+    <div id="phaseDetail"></div>
+  </div>
+</section>
+
+<!-- ====================== FORCES MATRIX ====================== -->
+<section id="forces">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2><span class="n">02</span>The Forces Matrix</h2>
+      <p>Six structural forces, tracked across all five phases. This is the load-bearing logic of the projection.</p>
+    </div>
+    <div class="matrix-scroll">
+      <table class="matrix" id="matrix"></table>
+    </div>
+  </div>
+</section>
+
+<!-- ====================== THE FORK ====================== -->
+<section id="fork">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2><span class="n">03</span>The Fork — Open vs. Closed</h2>
+      <p>The single most consequential branch in the whole map. Same technology; opposite civilizations. Flip the toggle in the header to re-frame the entire timeline around either outcome.</p>
+    </div>
+    <div class="fork">
+      <div class="side gss">
+        <h3>The GSS Path</h3>
+        <div class="who">Open · free entry · creator-owned</div>
+        <ul>
+          <li>Free to enter; you pay only for travel, gear, and what you choose to build.</li>
+          <li>Interoperable: portable avatars, assets, identity, and credentials across worlds.</li>
+          <li>Education is a public good inside the world — schools relocate, tuition collapses.</li>
+          <li>Creators capture most of the value they generate; the platform takes a thin cut.</li>
+          <li>Governance bound by a charter / will that the founders can't quietly revoke.</li>
+        </ul>
+        <div class="real">REAL-WORLD SEEDS: Epic (Sweeney's anti-walled-garden crusade) · Roblox (UGC economy) · Valve · open standards (OpenXR, USD, W3C credentials) · Linux/Mastodon-style federations</div>
+      </div>
+      <div class="vs"><span>VERSUS</span></div>
+      <div class="side ioi">
+        <h3>The IOI Path</h3>
+        <div class="who">Closed · subscription · surveillance</div>
+        <ul>
+          <li>Enclosure: the world becomes a metered utility you rent by the month.</li>
+          <li>Attention and behavior are the product; ads and data colonize every surface.</li>
+          <li>Identity and credentials are platform-locked — leaving means losing your record.</li>
+          <li>Debt-to-platform mechanics: indentured servitude, the book's "sixers," in spirit.</li>
+          <li>Governance answers to the balance sheet, not a charter.</li>
+        </ul>
+        <div class="real">REAL-WORLD SEEDS: any vertically-integrated giant fusing ISP + platform + ads + payments · ad-funded metaverses · debt-trap "income share" schemes · closed app-store rent extraction</div>
+      </div>
+    </div>
+    <p class="lead" style="margin-top:18px">The uncomfortable truth the book hints at: the <em>same</em> dominant platform can sit on either side of this line. What decides it isn't the tech — it's ownership structure, governance, and the values of whoever holds the keys. That's the real planning question.</p>
+  </div>
+</section>
+
+<!-- ====================== CANON ANCHORS ====================== -->
+<section id="canon">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2><span class="n">04</span>Canon Anchors</h2>
+      <p>Where the projection meets the book — concepts from <em>Ready Player One</em> &amp; <em>Two</em> mapped to real-world trajectories.</p>
+    </div>
+    <div class="canon" id="canon-grid"></div>
+  </div>
+</section>
+
+<!-- ====================== PLANNER ====================== -->
+<section id="planner">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2><span class="n">05</span>The Scenario Planner</h2>
+      <p>Place your bets on the six contested thrones. Pick a contender (or invent one), set its open↔closed lean and your confidence, and generate a narrative scenario. Everything saves locally and exports to JSON.</p>
+    </div>
+    <div class="planner">
+      <div id="slots"></div>
+      <div class="planner-actions">
+        <button class="btn primary" id="genBtn">⚡ Generate scenario</button>
+        <button class="btn" id="exportBtn">⬇ Export JSON</button>
+        <button class="btn" id="copyBtn">⧉ Copy summary</button>
+        <button class="btn" id="printBtn">🖶 Print / PDF</button>
+        <button class="btn" id="resetBtn">↺ Reset</button>
+      </div>
+      <div class="scenario" id="scenario"></div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="mono">READY·PLAYER·ROADMAP — a speculative planning instrument · not investment advice · fiction-informed futurism</div>
+    <div class="mono">Built offline · all state stored in your browser · <span id="saveState">unsaved</span></div>
+  </div>
+</footer>
+
+<script>
+/* ============================================================
+   DATA MODEL
+   ============================================================ */
+
+// SVG concept art per phase (stylized, offline, no deps).
+const ART = {
+  commute: `<svg viewBox="0 0 600 340" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Office towers and a diploma under fluorescent light">
+    <defs><linearGradient id="g0" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1a2240"/><stop offset="1" stop-color="#070a18"/></linearGradient></defs>
+    <rect width="600" height="340" fill="url(#g0)"/>
+    <g opacity=".9">
+      ${[60,140,220,300,380,460].map((x,i)=>`<rect x="${x}" y="${120+(i%3)*18}" width="56" height="${200-(i%3)*18}" fill="#0d1530" stroke="#33405f"/>`).join('')}
+      ${[60,140,220,300,380,460].map((x)=>Array.from({length:5}).map((_,r)=>Array.from({length:3}).map((_,c)=>`<rect x="${x+8+c*16}" y="${135+r*30}" width="9" height="14" fill="#ffd76b" opacity="${Math.random()>.4?0.8:0.15}"/>`).join('')).join('')).join('')}
+    </g>
+    <g transform="translate(470,40)"><rect x="0" y="0" width="92" height="64" rx="3" fill="#0a0d1c" stroke="#ffc24b"/><rect x="10" y="12" width="50" height="5" fill="#ffc24b" opacity=".7"/><rect x="10" y="24" width="72" height="3" fill="#9fb0d8" opacity=".5"/><rect x="10" y="32" width="72" height="3" fill="#9fb0d8" opacity=".4"/><circle cx="74" cy="50" r="9" fill="none" stroke="#ff2bd6"/><path d="M74 50 l0 18 -5 0 5 8 5 -8 -5 0" fill="#ff2bd6"/></g>
+    <rect x="0" y="300" width="600" height="40" fill="#05060f"/>
+    <line x1="0" y1="300" x2="600" y2="300" stroke="#33f0ff" opacity=".3"/>
+    <text x="20" y="326" fill="#9fb0d8" font-family="monospace" font-size="13" opacity=".6">commute · cubicle · the gated credential</text>
+  </svg>`,
+
+  unbundle: `<svg viewBox="0 0 600 340" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="A home desk, a fracturing diploma, rising skill badges and a headset">
+    <defs><linearGradient id="g1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#101a3a"/><stop offset="1" stop-color="#1a0b2a"/></linearGradient></defs>
+    <rect width="600" height="340" fill="url(#g1)"/>
+    <!-- fracturing diploma -->
+    <g transform="translate(50,60)"><path d="M0 0 L120 6 L116 86 L-4 80 Z" fill="#0a0d1c" stroke="#ffc24b"/><line x1="60" y1="-6" x2="64" y2="92" stroke="#ff2bd6" stroke-width="2" stroke-dasharray="6 5"/><path d="M30 20 l40 2 M20 36 l78 3 M22 50 l74 3" stroke="#9fb0d8" opacity=".5"/></g>
+    <!-- rising badges -->
+    ${[[260,210,'#33f0ff'],[330,160,'#54f5a6'],[400,120,'#ffc24b'],[470,80,'#9b7bff']].map(([x,y,c])=>`<g transform="translate(${x},${y})"><polygon points="0,-22 19,-11 19,11 0,22 -19,11 -19,-11" fill="none" stroke="${c}" stroke-width="2"/><circle cx="0" cy="0" r="9" fill="${c}" opacity=".25"/><path d="M-5 0 l3 4 7 -9" stroke="${c}" stroke-width="2" fill="none"/></g>`).join('')}
+    <path d="M250 230 Q360 90 480 70" stroke="#33f0ff" stroke-width="1.5" fill="none" opacity=".4" stroke-dasharray="3 4"/>
+    <!-- headset -->
+    <g transform="translate(120,210)"><rect x="0" y="0" width="86" height="46" rx="14" fill="#0a0d1c" stroke="#33f0ff"/><circle cx="26" cy="23" r="11" fill="#33f0ff" opacity=".35"/><circle cx="60" cy="23" r="11" fill="#ff2bd6" opacity=".35"/><path d="M-6 18 q-14 5 -10 24" stroke="#33f0ff" fill="none"/></g>
+    <line x1="0" y1="300" x2="600" y2="300" stroke="#ff2bd6" opacity=".3"/>
+    <text x="20" y="326" fill="#9fb0d8" font-family="monospace" font-size="13" opacity=".6">the great unbundling · skills &gt; seat-time · the headset arrives</text>
+  </svg>`,
+
+  persistent: `<svg viewBox="0 0 600 340" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="A figure in light glasses surrounded by floating persistent rooms, an AI tutor orb and a credential ledger">
+    <defs><radialGradient id="g2" cx="50%" cy="40%" r="70%"><stop offset="0" stop-color="#13294a"/><stop offset="1" stop-color="#06091a"/></radialGradient></defs>
+    <rect width="600" height="340" fill="url(#g2)"/>
+    <!-- floating rooms -->
+    ${[[110,70],[470,90],[150,250],[440,240]].map(([x,y],i)=>`<g transform="translate(${x},${y})" opacity=".85"><path d="M0 0 l40 -16 l40 16 l-40 16 z" fill="#0e1a36" stroke="#33f0ff"/><path d="M0 0 l0 26 l40 16 l0 -26z" fill="#0a1228" stroke="#33f0ff" opacity=".7"/><path d="M80 0 l0 26 l-40 16 l0 -26z" fill="#0c1430" stroke="#33f0ff" opacity=".5"/></g>`).join('')}
+    <!-- center figure with glasses -->
+    <g transform="translate(300,180)"><circle cx="0" cy="-30" r="22" fill="#0a0d1c" stroke="#9b7bff"/><rect x="-20" y="-36" width="40" height="12" rx="6" fill="#33f0ff" opacity=".5"/><path d="M-22 0 q22 -22 44 0 l0 50 -44 0 z" fill="#0a0d1c" stroke="#9b7bff"/></g>
+    <!-- AI tutor orb -->
+    <g transform="translate(300,70)"><circle r="20" fill="none" stroke="#54f5a6"/><circle r="11" fill="#54f5a6" opacity=".3"/><circle r="3" fill="#54f5a6"/>${Array.from({length:8}).map((_,i)=>`<line x1="0" y1="0" x2="${Math.cos(i)*20}" y2="${Math.sin(i)*20}" stroke="#54f5a6" opacity=".4"/>`).join('')}</g>
+    <line x1="300" y1="90" x2="300" y2="120" stroke="#54f5a6" stroke-dasharray="2 3" opacity=".6"/>
+    <!-- credential ledger -->
+    ${[0,1,2,3].map(i=>`<rect x="${40+i*4}" y="${300- i*0}" width="0" height="0"/>`).join('')}
+    <g transform="translate(40,150)">${[0,1,2,3,4].map(i=>`<rect x="0" y="${i*16}" width="44" height="12" rx="2" fill="none" stroke="#ffc24b" opacity="${1-i*0.13}"/><rect x="3" y="${i*16+3}" width="${10+i*6}" height="6" fill="#ffc24b" opacity=".4"/>`).join('')}</g>
+    <line x1="0" y1="300" x2="600" y2="300" stroke="#33f0ff" opacity=".3"/>
+    <text x="20" y="326" fill="#9fb0d8" font-family="monospace" font-size="13" opacity=".6">the persistent layer · always-on rooms · AI tutor · the skills ledger</text>
+  </svg>`,
+
+  convergence: `<svg viewBox="0 0 600 340" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Two converging mega-structures: an open lattice and a walled fortress, with a neural headband between them">
+    <defs><linearGradient id="g3" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#06121f"/><stop offset="1" stop-color="#1a0710"/></linearGradient></defs>
+    <rect width="600" height="340" fill="url(#g3)"/>
+    <!-- open lattice (left) -->
+    <g stroke="#33f0ff" fill="none" opacity=".8">${Array.from({length:5}).map((_,r)=>Array.from({length:4}).map((_,c)=>`<circle cx="${40+c*42}" cy="${70+r*42}" r="6"/>`).join('')).join('')}
+    ${Array.from({length:5}).map((_,r)=>Array.from({length:3}).map((_,c)=>`<line x1="${46+c*42}" y1="${70+r*42}" x2="${76+c*42}" y2="${70+r*42}"/>`).join('')).join('')}
+    ${Array.from({length:4}).map((_,r)=>Array.from({length:4}).map((_,c)=>`<line x1="${40+c*42}" y1="${76+r*42}" x2="${40+c*42}" y2="${106+r*42}"/>`).join('')).join('')}</g>
+    <!-- walled fortress (right) -->
+    <g transform="translate(360,60)"><rect x="0" y="20" width="200" height="200" fill="#1a0710" stroke="#ff5d6c" stroke-width="2"/>${Array.from({length:7}).map((_,i)=>`<rect x="${i*30-4}" y="6" width="18" height="18" fill="#1a0710" stroke="#ff5d6c"/>`).join('')}<rect x="80" y="120" width="40" height="100" fill="#2a0b16" stroke="#ff5d6c"/><circle cx="100" cy="150" r="6" fill="#ffc24b"/>${Array.from({length:5}).map((_,r)=>Array.from({length:5}).map((_,c)=>`<rect x="${20+c*34}" y="${40+r*32}" width="10" height="14" fill="#ff5d6c" opacity=".2"/>`).join('')).join('')}</g>
+    <!-- neural headband center -->
+    <g transform="translate(300,150)"><path d="M-34 0 a34 34 0 0 1 68 0" fill="none" stroke="#9b7bff" stroke-width="3"/><circle cx="0" cy="-2" r="5" fill="#9b7bff"/><circle cx="-22" cy="14" r="3" fill="#9b7bff"/><circle cx="22" cy="14" r="3" fill="#9b7bff"/><path d="M0 -2 l-22 16 M0 -2 l22 16" stroke="#9b7bff" opacity=".5"/></g>
+    <line x1="0" y1="300" x2="600" y2="300" stroke="#9b7bff" opacity=".3"/>
+    <text x="20" y="326" fill="#9fb0d8" font-family="monospace" font-size="13" opacity=".6">convergence · platform wars · open lattice vs walled fortress · BCI begins</text>
+  </svg>`,
+
+  oasis: `<svg viewBox="0 0 600 340" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="The OASIS: a glowing world-portal with a fork between an open gate and a locked gate, and an Easter egg at its heart">
+    <defs>
+      <radialGradient id="g4" cx="50%" cy="50%" r="60%"><stop offset="0" stop-color="#1b3a6a"/><stop offset=".6" stop-color="#0a1330"/><stop offset="1" stop-color="#04050c"/></radialGradient>
+      <radialGradient id="core" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#fff"/><stop offset=".3" stop-color="#33f0ff"/><stop offset="1" stop-color="#0a1330"/></radialGradient>
+    </defs>
+    <rect width="600" height="340" fill="url(#g4)"/>
+    ${Array.from({length:60}).map(()=>`<circle cx="${Math.random()*600|0}" cy="${Math.random()*300|0}" r="${Math.random()*1.4}" fill="#cfe0ff" opacity="${Math.random()*0.8}"/>`).join('')}
+    <!-- the world -->
+    <g transform="translate(300,150)">
+      <circle r="92" fill="none" stroke="#33f0ff" opacity=".25"/>
+      <ellipse rx="92" ry="30" fill="none" stroke="#33f0ff" opacity=".3"/>
+      <ellipse rx="60" ry="90" fill="none" stroke="#ff2bd6" opacity=".25" transform="rotate(20)"/>
+      <circle r="40" fill="url(#core)" opacity=".9"/>
+      <!-- the egg -->
+      <path d="M0 -16 C12 -16 16 -4 16 6 C16 16 8 22 0 22 C-8 22 -16 16 -16 6 C-16 -4 -12 -16 0 -16 Z" fill="#ffc24b" opacity=".9"/>
+      <path d="M-8 0 l5 6 9 -12" stroke="#04050c" stroke-width="2" fill="none"/>
+    </g>
+    <!-- open gate (left) -->
+    <g transform="translate(70,180)"><path d="M0 60 l0 -50 q30 -20 60 0 l0 50" fill="none" stroke="#33f0ff" stroke-width="2.5"/><line x1="30" y1="14" x2="30" y2="60" stroke="#33f0ff" opacity=".4" stroke-dasharray="3 4"/><text x="6" y="78" fill="#33f0ff" font-family="monospace" font-size="9">OPEN</text></g>
+    <!-- locked gate (right) -->
+    <g transform="translate(470,180)"><path d="M0 60 l0 -50 q30 -20 60 0 l0 50" fill="#1a0710" stroke="#ff5d6c" stroke-width="2.5"/><rect x="22" y="26" width="16" height="20" rx="2" fill="none" stroke="#ff5d6c"/><path d="M26 26 a4 4 0 0 1 8 0" fill="none" stroke="#ff5d6c"/><text x="2" y="78" fill="#ff5d6c" font-family="monospace" font-size="9">LOCKED</text></g>
+    <text x="20" y="326" fill="#9fb0d8" font-family="monospace" font-size="13" opacity=".6">the oasis · one world · free gate or rented gate — the egg decides</text>
+  </svg>`
+};
+
+const PHASES = [
+  {
+    key:'commute', tag:'PHASE 0', era:'THE COMMUTE', years:'2010 – 2019',
+    color:'#9fb0d8', art:'commute',
+    sub:'The baseline we are leaving — the world ~10 years ago.',
+    thesis:'Work means a building. A career means a degree. The future is being prototyped in labs and flops, but it has not arrived.',
+    dominant:{
+      name:'The <em>Credential Gatekeeper</em> + the <em>Office Landlord</em>',
+      body:'Universities own the on-ramp to professional life; commercial real estate owns where the work happens. Both feel permanent. LinkedIn digitizes the résumé but not the diploma’s power.'
+    },
+    alts:[
+      ['MOOC bet','Coursera/edX/Udacity (2012) promise to disrupt the degree — and under-deliver: low completion, no employer trust yet.'],
+      ['Bootcamp bet','General Assembly and the coding-bootcamp wave argue skill > seat-time, a decade early.'],
+      ['Proto-OASIS','Second Life (2003) already built a virtual society and economy — and showed the world wasn’t ready.']
+    ],
+    rivals:[
+      ['Universities','real','The default on-ramp; pricing power intact.'],
+      ['WeWork','real','Office-as-a-service; the landlord reimagined.'],
+      ['LinkedIn','real','The résumé becomes a graph.'],
+      ['Oculus (DK2)','real','Facebook buys it in 2014; the bet is placed.'],
+      ['Coursera','real','MOOCs swing at the degree, miss.'],
+      ['Second Life','real','The cautionary proto-metaverse.']
+    ],
+    forces:{
+      hw:'Bricks-as-headsets (Rift DK), Glass flops.',
+      ai:'ML is backend magic; no public chat AI.',
+      learn:'Degree-gated; MOOCs as novelty.',
+      work:'Co-located, 9–5, open-plan.',
+      money:'Salary + equity; crypto fringe.',
+      gov:'Platforms unregulated, optimistic.'
+    }
+  },
+  {
+    key:'unbundle', tag:'PHASE 1', era:'THE GREAT UNBUNDLING', years:'2020 – 2026',
+    color:'#33f0ff', art:'unbundle',
+    sub:'Now. The inflection point you are standing on.',
+    thesis:'A pandemic detonates the office; AI detonates the timeline. The degree starts visibly coming apart while the first real headsets and the first real AI ship.',
+    dominant:{
+      name:'The <em>Platform Suite</em> + the <em>Model Provider</em>',
+      body:'Cloud + collaboration suites become the substrate of remote work (Microsoft, Google). In parallel, a new layer is born: the foundation-model provider. Whoever supplies the intelligence supplies the leverage for everything downstream.'
+    },
+    alts:[
+      ['Skills-based hiring','Google Career Certificates (2020), AWS/Azure certs, and states + IBM dropping degree requirements make capability the signal.'],
+      ['The metaverse bet (early)','Meta’s 2021 rebrand pours billions into Horizon; Apple ships Vision Pro (2024). Premium vs mass-market lines drawn.'],
+      ['Open-source counter','Llama / Mistral and open standards argue the future shouldn’t be one company’s API.']
+    ],
+    rivals:[
+      ['Microsoft','real','Cloud + Teams + a stake in the model layer.'],
+      ['Google','real','Workspace + DeepMind + Android XR.'],
+      ['OpenAI','real','Ships the moment the public felt it.'],
+      ['Anthropic','real','The safety-forward model challenger.'],
+      ['Meta','real','Headsets + open-weight models; metaverse bettor.'],
+      ['Apple','real','Vision Pro: premium spatial computing.'],
+      ['Zoom / Slack','real','The remote-work plumbing.'],
+      ['Coursera / Guild','real','Credential rails finally find buyers.']
+    ],
+    forces:{
+      hw:'Vision Pro & Quest: capable but heavy.',
+      ai:'ChatGPT (2022) → agents (2024–25).',
+      learn:'Certs gain real hiring currency.',
+      work:'Remote/hybrid normalized; async.',
+      money:'Creator economy; stablecoins maturing.',
+      gov:'AI & antitrust scrutiny begins.'
+    }
+  },
+  {
+    key:'persistent', tag:'PHASE 2', era:'THE PERSISTENT LAYER', years:'2027 – 2032',
+    color:'#54f5a6', art:'persistent',
+    sub:'Work and learning move into a shared, always-on space.',
+    thesis:'Glasses get light enough to wear all day. The "office" becomes a persistent place, not a meeting. The degree finishes unbundling into a portable, verifiable skills ledger graded partly by AI.',
+    dominant:{
+      name:'The <em>Spatial OS</em> + the <em>Skills Ledger</em>',
+      body:'Whoever owns the daily-wear interface owns the new operating system. Alongside it, a trusted network of signed, portable credentials replaces the diploma as the hiring signal — the successor to both LinkedIn and the registrar.'
+    },
+    alts:[
+      ['Open interop','Portable avatars, assets, identity, and credentials across worlds (OpenXR, USD, W3C verifiable credentials) vs walled gardens.'],
+      ['AI-tutor apprenticeship','Personalized tutors + simulation make "learn anything fast" real, gutting the time/cost case for the 4-year degree.'],
+      ['Agent-orchestration jobs','New roles appear: agent orchestrators, simulation designers, world-ops — humans conducting fleets of AI.']
+    ],
+    rivals:[
+      ['Apple','real','Premium, walled spatial OS.'],
+      ['Meta','real','Mass-market, ad-funded glasses.'],
+      ['Google / Samsung','real','Android XR open-ish ecosystem.'],
+      ['ByteDance / Tencent','real','The parallel Eastern stack.'],
+      ['LinkedIn (MSFT)','real','Incumbent skills graph.'],
+      ['Open Credential Network','spec','A W3C-native ledger nobody owns.'],
+      ['Khanmigo-class tutors','real','AI tutoring at population scale.'],
+      ['NEW: "the Coursera that won"','spec','A credentialer employers finally trust.']
+    ],
+    forces:{
+      hw:'All-day smart glasses; AR overlays.',
+      ai:'Agentic AI does grunt work; humans orchestrate.',
+      learn:'Verifiable skills ledger > degree.',
+      work:'Persistent virtual offices default.',
+      money:'In-world marketplaces; micro-payments.',
+      gov:'Identity & credential standards fight.'
+    }
+  },
+  {
+    key:'convergence', tag:'PHASE 3', era:'THE CONVERGENCE', years:'2033 – 2040',
+    color:'#9b7bff', art:'convergence',
+    sub:'The pieces fuse into a single place. Platform wars at planetary scale.',
+    thesis:'Hardware + a persistent world + AI agents + an in-world economy + in-world school + in-world work fuse into one destination where people spend most waking hours. Network effects force consolidation — and the open-vs-closed fork becomes the defining political question.',
+    dominant:{
+      name:'The <em>World</em> (and its mirror, the <em>Anti-World</em>)',
+      body:'A few mega-platforms remain. One bids to be the open, free-entry, creator-owned commons (the GSS ethos). Another bids to enclose it into a metered, surveilled utility (the IOI ethos). The eventual winner may be a wildcard founded only a few years earlier.'
+    },
+    alts:[
+      ['The GSS seed','An open platform wins on neutrality + creator empowerment, possibly born from open-source and a charter that can’t be quietly revoked.'],
+      ['The IOI seed','A vertically-integrated giant (access + platform + payments + ads) drives toward enclosure and debt-to-platform mechanics.'],
+      ['The third force','States, co-ops, and interoperability mandates refuse the binary — a regulated public layer.']
+    ],
+    rivals:[
+      ['Epic Games','real','Sweeney’s open-metaverse crusade; strongest GSS seed.','gss'],
+      ['Roblox','real','UGC economy + education; a GSS seed for the young.','gss'],
+      ['Nvidia (Omniverse)','real','The simulation substrate everyone rents.'],
+      ['Meta','real','Scale + ads — the enclosure risk.','ioi'],
+      ['Apple','real','Premium walled garden at world-scale.','ioi'],
+      ['A telecom-platform giant','spec','ISP + platform + ads + debt = IOI archetype.','ioi'],
+      ['NEW: "Gregarious"','spec','An idiosyncratic founder ships the open world.','gss'],
+      ['Public Metaverse Trust','spec','State/co-op interoperable commons.']
+    ],
+    forces:{
+      hw:'Glasses ubiquitous; non-invasive BCI begins.',
+      ai:'Agents are co-workers; AGI-adjacent debates.',
+      learn:'K-12 & higher-ed largely delivered in-world.',
+      work:'Most knowledge work happens in-world.',
+      money:'In-world currency; UBI & dislocation peak.',
+      gov:'Antitrust, interop mandates, digital rights.'
+    }
+  },
+  {
+    key:'oasis', tag:'PHASE 4', era:'THE OASIS', years:'2041 – 2045',
+    color:'#ffc24b', art:'oasis',
+    sub:'The destination. One world, free gate or rented gate.',
+    thesis:'A single platform becomes the operating layer of civilization — free to enter, universal education inside it, the real economy partly denominated in its currency, social and civic life inside it. Energy and economic stress push everyone in. The only question left is who holds the keys, and under what charter.',
+    dominant:{
+      name:'<em>GSS</em> — and the standing threat of <em>IOI</em>',
+      body:'In the book, Gregarious Simulation Systems builds the OASIS as a free commons; Innovative Online Industries spends the entire plot trying to capture it. That tension never resolves by technology — only by governance. The "Easter egg hunt" is really a succession mechanism for who controls the world.'
+    },
+    alts:[
+      ['The open ending','A charter/will + distributed ownership keeps entry free and creators sovereign. The commons holds.'],
+      ['The capture ending','Enclosure wins: subscriptions, ads, surveillance, and indentured debt (the "sixers"). The utility is metered.'],
+      ['The neural frontier (RP2)','The ONI headset brings full-sensory immersion — and the deepest fork: addiction, digital rights, and uploaded consciousness ("the Seven").']
+    ],
+    rivals:[
+      ['GSS','gss','The free, creator-owned OASIS.'],
+      ['IOI','ioi','The enclosure machine; debt servitude.'],
+      ['The successor steward','spec','Whoever wins the egg inherits the keys.'],
+      ['Open-source forks','gss','Federated worlds that refuse one owner.'],
+      ['Neural-interface maker (ONI)','spec','Full immersion — and its ethical bill.'],
+      ['The public regulator','spec','The state as backstop against capture.']
+    ],
+    forces:{
+      hw:'Full-sensory neural immersion (ONI).',
+      ai:'AI persons & uploaded minds debated.',
+      learn:'School is a place in the OASIS.',
+      work:'Livelihoods earned inside the world.',
+      money:'OASIS credits = real economic power.',
+      gov:'Charter vs capture — the whole story.'
+    }
+  }
+];
+
+const FORCE_ROWS = [
+  ['hw','Hardware / Interface'],
+  ['ai','Artificial Intelligence'],
+  ['learn','Learning & Credentials'],
+  ['work','Work Organization'],
+  ['money','Economy & Money'],
+  ['gov','Governance & Rights']
+];
+
+const CANON = [
+  ['The OASIS','Universal immersive platform','A persistent VR society for work, school, commerce, and play — the convergence of spatial computing + AI + in-world economy this whole map builds toward.'],
+  ['GSS','Open-platform steward','Gregarious Simulation Systems: the free-entry, creator-first builder. Real-world seeds: Epic, Roblox, open standards.'],
+  ['IOI','Enclosure conglomerate','Innovative Online Industries: wants subscriptions, ads, and control. Real-world risk: any vertically-integrated access+platform+ads+debt giant.'],
+  ['The Egg Hunt','Succession / governance','Halliday’s contest decides who inherits control of the world — i.e., a governance mechanism dressed as a game.'],
+  ['Sixers / Indenture','Debt-to-platform','IOI’s indentured servitude maps to predatory income-share and debt-trap models — the dark mirror of "learn now, pay later."'],
+  ['ONI Headset (RP2)','Neural full-immersion','Non-invasive BCI taken to full sensory immersion — the frontier where wellbeing, addiction limits, and digital rights collide.'],
+  ['The Seven (RP2)','Uploaded consciousness','Digital immortality / AI-persons: the deepest ethical fork once minds can persist inside the world.'],
+  ['Free to enter','Public-good access','The OASIS charges for travel and gear, not entry — the design choice that makes it a commons instead of a utility.']
+];
+
+// Planner thrones
+const THRONES = [
+  ['spatial','The Spatial OS','The daily-wear interface that becomes the new operating system.',
+    ['Apple','Meta','Google / Samsung','ByteDance / Tencent','Valve','A company that doesn’t exist yet']],
+  ['model','The Model / Agent Layer','The intelligence everything downstream runs on.',
+    ['OpenAI','Anthropic','Google DeepMind','Meta (open weights)','Mistral / open-source','A company that doesn’t exist yet']],
+  ['ledger','The Skills Ledger','What replaces the degree as the hiring signal.',
+    ['LinkedIn (Microsoft)','An open W3C credential network','Coursera / Guild successor','Roblox / in-world proof-of-skill','A company that doesn’t exist yet']],
+  ['world','The World / Engine','The place itself — where people actually live.',
+    ['Epic (Unreal/Fortnite)','Roblox','Meta Horizon','Nvidia Omniverse','A new "Gregarious"','A company that doesn’t exist yet']],
+  ['economy','The In-World Economy','The money rail of the virtual society.',
+    ['Stripe / Visa rails','Stablecoins / crypto','Platform scrip (Robux/V-Bucks-style)','Bank-backed in-world credit','A company that doesn’t exist yet']],
+  ['govern','The Governance Model','Who holds the keys, under what charter.',
+    ['Founder-charter (GSS-style)','Open foundation / federation','Public / state-regulated commons','Shareholder-controlled (IOI risk)','A company that doesn’t exist yet']]
+];
+
+/* ============================================================
+   RENDER
+   ============================================================ */
+const $=(s,r=document)=>r.querySelector(s);
+const $$=(s,r=document)=>[...r.querySelectorAll(s)];
+let activePhase=1; // start at "now"
+
+function renderRail(){
+  const rail=$('#rail');
+  rail.innerHTML=PHASES.map((p,i)=>`
+    <div class="stop ${i===activePhase?'active':''}" style="--accent:${p.color}" data-i="${i}" role="button" tabindex="0">
+      <span class="pin"></span>
+      <div class="ph">${p.tag}</div>
+      <div class="er">${p.era}</div>
+      <div class="yr">${p.years}</div>
+    </div>`).join('');
+  $$('.stop',rail).forEach(el=>{
+    const go=()=>{activePhase=+el.dataset.i;renderRail();renderPhase();
+      $('#phaseDetail').scrollIntoView({behavior:'smooth',block:'nearest'});};
+    el.addEventListener('click',go);
+    el.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();go();}});
+  });
+}
+
+function renderPhase(){
+  const p=PHASES[activePhase];
+  const rivalCard=(r)=>{
+    const [name,kind,note]=r;
+    const badge = kind==='gss'?'<span class="badge gss">GSS-SEED</span>'
+      : kind==='ioi'?'<span class="badge ioi">IOI-RISK</span>'
+      : kind==='spec'?'<span class="badge spec">FUTURE</span>'
+      : '<span class="badge real">REAL</span>';
+    return `<div class="rival"><div class="rn">${name}${badge}</div><div class="rnote">${note||''}</div></div>`;
+  };
+  // phase 3 & 4 rivals carry an explicit lean kind in slot 1; normalize
+  const rivals = p.rivals.map(r=>{
+    if(r.length===3 && (r[1]==='real'||r[1]==='spec'||r[1]==='gss'||r[1]==='ioi')){
+      return [r[0], r[1], r[2]];           // [name, kind, note]
+    }
+    if(r.length===4){ return [r[0], r[3], r[2]]; } // [name, real/spec, note, lean] -> use lean
+    return [r[0], r[1], r[2]];
+  });
+  $('#phaseDetail').innerHTML=`
+  <div class="phase" style="--accent:${p.color}">
+    <div class="art">${ART[p.art]}<div class="cap">${p.tag} · concept</div></div>
+    <div class="body">
+      <div class="yr">${p.years}</div>
+      <div class="era">${p.era}</div>
+      <div class="thesis">${p.thesis}</div>
+
+      <div class="block dominant">
+        <h4><span class="ic"></span>Dominant trajectory</h4>
+        <div class="name">${p.dominant.name}</div>
+        <div class="lead">${p.dominant.body}</div>
+      </div>
+
+      <div class="block">
+        <h4><span class="ic"></span>Alternate paths</h4>
+        <div class="alts">
+          ${p.alts.map(a=>`<div class="alt"><span class="ax">⎇ ${a[0]}</span><span>${a[1]}</span></div>`).join('')}
+        </div>
+      </div>
+
+      <div class="block">
+        <h4><span class="ic"></span>Forces at this phase</h4>
+        <div class="fsnap">
+          ${FORCE_ROWS.map(([k,label])=>`<div class="f"><b>${label.split(' ')[0]}</b>${p.forces[k]}</div>`).join('')}
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="block" style="--accent:${p.color};margin-top:20px">
+    <h4><span class="ic"></span>Rival companies contesting this phase</h4>
+    <div class="rivals">${rivals.map(rivalCard).join('')}</div>
+  </div>`;
+}
+
+function renderMatrix(){
+  const t=$('#matrix');
+  let html='<thead><tr><th>Force ↓ / Phase →</th>'+PHASES.map(p=>`<th>${p.tag}<br>${p.era}</th>`).join('')+'</tr></thead><tbody>';
+  FORCE_ROWS.forEach(([k,label])=>{
+    html+=`<tr><th>${label}</th>`+PHASES.map(p=>`<td>${p.forces[k]}</td>`).join('')+'</tr>';
+  });
+  html+='</tbody>';
+  t.innerHTML=html;
+}
+
+function renderCanon(){
+  $('#canon-grid').innerHTML=CANON.map(c=>`
+    <div class="c"><div class="term">${c[0]}</div><div class="real">${c[1]}</div><p>${c[2]}</p></div>`).join('');
+}
+
+/* ============================================================
+   PLANNER (localStorage-backed)
+   ============================================================ */
+const LS_KEY='rpr.scenario.v1';
+let state=loadState();
+
+function loadState(){
+  try{const s=JSON.parse(localStorage.getItem(LS_KEY));if(s&&s.picks)return s;}catch(e){}
+  const picks={};
+  THRONES.forEach(t=>picks[t[0]]={choice:t[3][0],custom:'',lean:'mixed',conf:50,note:''});
+  return {picks,ts:null};
+}
+function saveState(){
+  state.ts=Date.now();
+  localStorage.setItem(LS_KEY,JSON.stringify(state));
+  $('#saveState').textContent='saved '+new Date(state.ts).toLocaleTimeString();
+}
+
+function renderSlots(){
+  $('#slots').innerHTML=THRONES.map(t=>{
+    const [key,title,desc,opts]=t;
+    const p=state.picks[key];
+    const isCustom=p.choice==='A company that doesn’t exist yet';
+    return `
+    <div class="slot" data-key="${key}">
+      <div class="label"><div class="t">${title}</div><div class="d">${desc}</div></div>
+      <div class="controls">
+        <select class="pick">${opts.map(o=>`<option ${o===p.choice?'selected':''}>${o}</option>`).join('')}</select>
+        <input type="text" class="custom" placeholder="Name your contender…" value="${escAttr(p.custom)}" style="${isCustom?'':'display:none'}" />
+        <div class="lean" role="group" aria-label="open to closed lean">
+          <button data-lean="open" class="${p.lean==='open'?'on':''}">◐ Open</button>
+          <button data-lean="mixed" class="${p.lean==='mixed'?'on':''}">◑ Mixed</button>
+          <button data-lean="closed" class="${p.lean==='closed'?'on':''}">● Closed</button>
+        </div>
+        <label class="conf">CONFIDENCE <input type="range" min="0" max="100" value="${p.conf}"><span class="cv">${p.conf}%</span></label>
+        <textarea class="note" rows="2" placeholder="Why? (your thesis for this bet)">${esc(p.note)}</textarea>
+      </div>
+    </div>`;
+  }).join('');
+
+  $$('.slot').forEach(slot=>{
+    const key=slot.dataset.key;const p=state.picks[key];
+    const sel=$('.pick',slot),cust=$('.custom',slot);
+    sel.addEventListener('change',()=>{
+      p.choice=sel.value;
+      cust.style.display = (sel.value==='A company that doesn’t exist yet')?'':'none';
+      saveState();
+    });
+    cust.addEventListener('input',()=>{p.custom=cust.value;saveState();});
+    $$('.lean button',slot).forEach(b=>b.addEventListener('click',()=>{
+      p.lean=b.dataset.lean;
+      $$('.lean button',slot).forEach(x=>x.classList.toggle('on',x.dataset.lean===p.lean));
+      saveState();
+    }));
+    const rng=$('input[type=range]',slot),cv=$('.cv',slot);
+    rng.addEventListener('input',()=>{p.conf=+rng.value;cv.textContent=rng.value+'%';saveState();});
+    $('.note',slot).addEventListener('input',e=>{p.note=e.target.value;saveState();});
+  });
+}
+
+function nameFor(key){
+  const p=state.picks[key];
+  return (p.choice==='A company that doesn’t exist yet' && p.custom.trim()) ? p.custom.trim()+' (new)' : p.choice;
+}
+
+function generate(){
+  const leans=Object.values(state.picks).map(p=>p.lean);
+  const open=leans.filter(l=>l==='open').length;
+  const closed=leans.filter(l=>l==='closed').length;
+  const avgConf=Math.round(Object.values(state.picks).reduce((a,p)=>a+p.conf,0)/THRONES.length);
+  let verdict,vcolor,vtext;
+  if(open>closed+1){verdict='GSS-LEANING FUTURE';vcolor='var(--cyan)';
+    vtext='Your bets describe an open OASIS: free entry, portable identity, creators sovereign. The risk you’re underwriting is whether openness can survive its own success without being quietly enclosed.';}
+  else if(closed>open+1){verdict='IOI-LEANING FUTURE';vcolor='var(--red)';
+    vtext='Your bets describe an enclosed world: a metered utility with the attention economy at its core. The upside is coherence and capital; the cost is the "sixers" — people who live inside something they can never own.';}
+  else{verdict='CONTESTED / MIXED FUTURE';vcolor='var(--amber)';
+    vtext='Your bets describe the realistic case: no clean winner. Open and closed layers coexist and fight at every seam — which, historically, is what a healthy economy actually looks like.';}
+
+  document.documentElement.setAttribute('data-branch', closed>open?'closed':'open');
+
+  const rows=THRONES.map(t=>{
+    const key=t[0],p=state.picks[key];
+    const leanLabel={open:'Open',mixed:'Mixed',closed:'Closed'}[p.lean];
+    return `<div class="row">
+      <div class="k">${t[1]}</div>
+      <div class="v"><b>${esc(nameFor(key))}</b> · ${leanLabel} · ${p.conf}% conf
+        ${p.note.trim()?`<div class="note">“${esc(p.note.trim())}”</div>`:''}</div>
+    </div>`;
+  }).join('');
+
+  const sc=$('#scenario');
+  sc.innerHTML=`
+    <h3>Your Projected 2045 <span class="verdict" style="color:${vcolor};border:1px solid ${vcolor}">${verdict}</span></h3>
+    <p>${vtext}</p>
+    <p style="color:var(--ink-faint);font-family:var(--mono);font-size:11.5px">OPEN BETS: ${open} · CLOSED BETS: ${closed} · MIXED: ${leans.length-open-closed} · AVG CONFIDENCE: ${avgConf}%</p>
+    <div class="grid">${rows}</div>`;
+  sc.classList.add('show');
+  sc.scrollIntoView({behavior:'smooth',block:'nearest'});
+  saveState();
+}
+
+function exportJSON(){
+  const blob=new Blob([JSON.stringify({app:'ready-player-roadmap',version:1,generated:new Date().toISOString(),scenario:state.picks},null,2)],{type:'application/json'});
+  const a=document.createElement('a');a.href=URL.createObjectURL(blob);
+  a.download='oasis-scenario.json';a.click();URL.revokeObjectURL(a.href);
+}
+function copySummary(){
+  const lines=['READY PLAYER ROADMAP — Scenario','generated '+new Date().toLocaleString(),''];
+  THRONES.forEach(t=>{const p=state.picks[t[0]];
+    lines.push(`• ${t[1]}: ${nameFor(t[0])} [${p.lean}, ${p.conf}%]${p.note.trim()?' — '+p.note.trim():''}`);});
+  const text=lines.join('\n');
+  navigator.clipboard?.writeText(text).then(()=>{
+    const b=$('#copyBtn');const o=b.textContent;b.textContent='✓ Copied';setTimeout(()=>b.textContent=o,1400);
+  }).catch(()=>alert(text));
+}
+function resetAll(){
+  if(!confirm('Reset all bets and notes?'))return;
+  localStorage.removeItem(LS_KEY);state=loadState();renderSlots();
+  $('#scenario').classList.remove('show');$('#saveState').textContent='unsaved';
+}
+
+/* tiny escapers (content is mine, but the planner takes user text) */
+function esc(s){return String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));}
+function escAttr(s){return esc(s).replace(/"/g,'&quot;');}
+
+/* branch toggle */
+$('#branchSwitch').addEventListener('click',()=>{
+  const cur=document.documentElement.getAttribute('data-branch');
+  document.documentElement.setAttribute('data-branch',cur==='open'?'closed':'open');
+});
+
+/* wire actions */
+$('#genBtn').addEventListener('click',generate);
+$('#exportBtn').addEventListener('click',exportJSON);
+$('#copyBtn').addEventListener('click',copySummary);
+$('#printBtn').addEventListener('click',()=>window.print());
+$('#resetBtn').addEventListener('click',resetAll);
+
+/* smooth-scroll nav */
+$$('nav.top-nav a').forEach(a=>a.addEventListener('click',e=>{
+  e.preventDefault();$(a.getAttribute('href')).scrollIntoView({behavior:'smooth'});
+}));
+
+/* boot */
+renderRail();renderPhase();renderMatrix();renderCanon();renderSlots();
+if(state.ts)$('#saveState').textContent='saved '+new Date(state.ts).toLocaleTimeString();
+</script>
+</body>
+</html>
