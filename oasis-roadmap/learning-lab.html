@@ -4,7 +4,7 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>THE LEARNING LAB — Understanding First · Ready Player Roadmap</title>
-<meta name="description" content="The product wedge: a jargon-decoding Curriculum Bridge (public standards → homeschool parallels → common-sense truth), a JumpStart-spirit minigame, and a discovery survey." />
+<meta name="description" content="The product wedge: a jargon-decoding Curriculum Bridge (public standards → homeschool parallels → common-sense truth), a grade-banded JumpStart-spirit arcade, and a live-capable discovery survey." />
 <style>
 :root{
   --space:#05060f;--space-2:#0a0d20;
@@ -12,61 +12,50 @@
   --line:rgba(140,180,255,0.14);--line-strong:rgba(140,180,255,0.30);
   --ink:#e9eeff;--ink-dim:rgba(233,238,255,0.62);--ink-faint:rgba(233,238,255,0.36);
   --cyan:#33f0ff;--magenta:#ff2bd6;--amber:#ffc24b;--green:#54f5a6;--violet:#9b7bff;--red:#ff5d6c;
-  /* edutainment warmth */
   --public:#6f9ac3;--home:#54f5a6;--truth:#ffc24b;
-  --glow-cyan:0 0 18px rgba(51,240,255,0.45);
   --radius:14px;
   --mono:'JetBrains Mono',ui-monospace,'SF Mono',Menlo,Consolas,monospace;
   --sans:-apple-system,BlinkMacSystemFont,'Segoe UI',Inter,Roboto,Helvetica,Arial,sans-serif;
 }
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
 html,body{height:100%}
-body{
-  font-family:var(--sans);color:var(--ink);line-height:1.55;-webkit-font-smoothing:antialiased;overflow-x:hidden;
-  background:
-    radial-gradient(1100px 700px at 85% -10%, rgba(84,245,166,0.10), transparent 60%),
-    radial-gradient(1100px 800px at 8% 0%, rgba(255,194,75,0.10), transparent 55%),
-    linear-gradient(180deg,#05060f 0%, #070a1a 45%, #04050c 100%);
-  background-attachment:fixed;
-}
+body{font-family:var(--sans);color:var(--ink);line-height:1.55;-webkit-font-smoothing:antialiased;overflow-x:hidden;
+  background:radial-gradient(1100px 700px at 85% -10%, rgba(84,245,166,0.10), transparent 60%),radial-gradient(1100px 800px at 8% 0%, rgba(255,194,75,0.10), transparent 55%),linear-gradient(180deg,#05060f 0%, #070a1a 45%, #04050c 100%);
+  background-attachment:fixed}
 body::after{content:"";position:fixed;inset:0;z-index:9999;pointer-events:none;mix-blend-mode:overlay;opacity:.05;background:repeating-linear-gradient(0deg,#fff 0 1px,transparent 1px 3px)}
 a{color:var(--cyan);text-decoration:none}
 .wrap{position:relative;z-index:1;max-width:1120px;margin:0 auto;padding:0 22px}
 .mono{font-family:var(--mono)}
 
-/* top bar */
 header.top{position:sticky;top:0;z-index:50;backdrop-filter:blur(12px);background:linear-gradient(180deg,rgba(5,6,15,.92),rgba(5,6,15,.55));border-bottom:1px solid var(--line)}
 .top .wrap{display:flex;align-items:center;gap:16px;height:60px}
-.brand{display:flex;align-items:center;gap:11px;font-family:var(--mono);font-weight:700;letter-spacing:.1em;font-size:14px}
-.brand .dot{width:11px;height:11px;border-radius:50%;background:var(--green);box-shadow:0 0 16px var(--green);animation:pulse 2.4s infinite}
-@keyframes pulse{0%,100%{opacity:1}50%{opacity:.35}}
+.brand{display:flex;align-items:center;gap:10px;font-family:var(--mono);font-weight:700;letter-spacing:.1em;font-size:14px}
+.brand svg{flex:none}
 .brand b{color:var(--green)}
 nav.top-nav{margin-left:auto;display:flex;gap:4px;flex-wrap:wrap}
 nav.top-nav a{font-family:var(--mono);font-size:11.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-dim);padding:7px 11px;border-radius:8px;border:1px solid transparent;transition:.15s}
 nav.top-nav a:hover{color:var(--ink);border-color:var(--line);background:var(--panel)}
 nav.top-nav a.home{color:var(--cyan);border-color:var(--line)}
 
-/* hero */
-.hero{padding:64px 0 30px;display:grid;grid-template-columns:1.3fr .7fr;gap:30px;align-items:center}
+.hero{padding:60px 0 30px;display:grid;grid-template-columns:1.3fr .7fr;gap:30px;align-items:center}
 .hero .kicker{font-family:var(--mono);letter-spacing:.34em;font-size:12px;color:var(--green);text-transform:uppercase}
-.hero h1{font-family:var(--mono);font-weight:800;line-height:1.04;margin:16px 0 12px;font-size:clamp(30px,5.5vw,58px);
-  background:linear-gradient(110deg,#fff 10%,var(--green) 45%,var(--amber) 92%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero h1{font-family:var(--mono);font-weight:800;line-height:1.04;margin:16px 0 12px;font-size:clamp(30px,5.5vw,56px);background:linear-gradient(110deg,#fff 10%,var(--green) 45%,var(--amber) 92%);-webkit-background-clip:text;background-clip:text;color:transparent}
 .hero p{color:var(--ink-dim);font-size:clamp(15px,2vw,17px);max-width:600px}
 .hero .mascot{justify-self:center}
 .cta-row{margin-top:24px;display:flex;gap:12px;flex-wrap:wrap}
 .btn{font-family:var(--mono);font-size:12.5px;letter-spacing:.05em;text-transform:uppercase;border:1px solid var(--line-strong);background:var(--panel);color:var(--ink);padding:12px 18px;border-radius:10px;cursor:pointer;transition:.16s}
 .btn:hover{background:var(--panel-2);border-color:var(--green);box-shadow:0 0 16px rgba(84,245,166,.4);color:#fff}
 .btn.primary{background:linear-gradient(120deg,rgba(84,245,166,.18),rgba(255,194,75,.18));border-color:var(--green)}
+.btn.sm{padding:8px 12px;font-size:11px}
 
-section{padding:50px 0}
+section{padding:48px 0}
 .sec-head{display:flex;align-items:baseline;gap:14px;margin-bottom:22px;flex-wrap:wrap}
 .sec-head h2{font-family:var(--mono);font-size:clamp(21px,3.2vw,32px)}
 .sec-head h2 .n{color:var(--green);margin-right:10px}
 .sec-head p{color:var(--ink-dim);max-width:540px;font-size:14px}
 .divider{height:1px;background:linear-gradient(90deg,transparent,var(--line-strong),transparent)}
 
-/* ladder / pedagogy */
-.ladder{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:6px}
+.ladder{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
 .rung{border:1px solid var(--line);border-radius:14px;background:var(--panel);padding:18px;position:relative;transition:.18s}
 .rung:hover{transform:translateY(-4px);border-color:var(--line-strong);background:var(--panel-2)}
 .rung .step{font-family:var(--mono);font-size:11px;letter-spacing:.16em;color:var(--ink-faint)}
@@ -76,13 +65,14 @@ section{padding:50px 0}
 .rung .arrow{position:absolute;right:-14px;top:50%;transform:translateY(-50%);color:var(--ink-faint);font-size:18px;z-index:2}
 @media(max-width:880px){.rung .arrow{display:none}}
 
-/* bridge */
-.controls-row{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:18px}
+/* filters / pills */
+.controls-row{display:flex;gap:14px;flex-wrap:wrap;margin-bottom:18px}
 .filter{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
 .filter .lab{font-family:var(--mono);font-size:10.5px;letter-spacing:.14em;color:var(--ink-faint);text-transform:uppercase;margin-right:4px}
 .pill{font-family:var(--mono);font-size:11px;padding:6px 12px;border-radius:20px;border:1px solid var(--line);background:var(--panel);color:var(--ink-dim);cursor:pointer;transition:.15s}
 .pill:hover{border-color:var(--line-strong);color:var(--ink)}
 .pill.on{background:var(--green);border-color:var(--green);color:#04060e;font-weight:700}
+
 .bridge-grid{display:grid;gap:14px}
 .bcard{border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--panel)}
 .bcard .head{display:flex;align-items:center;gap:10px;padding:12px 16px;border-bottom:1px solid var(--line);flex-wrap:wrap}
@@ -98,27 +88,45 @@ section{padding:50px 0}
 .bcol.home .ctag{color:var(--home)}.bcol.home .d{background:var(--home);box-shadow:0 0 8px var(--home)}
 .bcol.truth .ctag{color:var(--truth)}.bcol.truth .d{background:var(--truth);box-shadow:0 0 8px var(--truth)}
 .bcol .code{font-family:var(--mono);font-size:10px;color:var(--ink-faint);margin-bottom:6px}
-.bcol p{font-size:13px;color:var(--ink-dim)}
-.bcol.truth p{color:var(--ink)}
+.bcol p{font-size:13px;color:var(--ink-dim)}.bcol.truth p{color:var(--ink)}
 @media(max-width:760px){.bcols{grid-template-columns:1fr}.bcol{border-right:none;border-bottom:1px solid var(--line)}}
 
-/* minigame */
+/* arcade */
+.gselect{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:12px}
+.gsel{font-family:var(--mono);font-size:12px;letter-spacing:.04em;padding:11px 16px;border-radius:12px;border:1px solid var(--line-strong);background:var(--panel);color:var(--ink-dim);cursor:pointer;transition:.15s}
+.gsel:hover{border-color:var(--green);color:#fff;background:var(--panel-2)}
+.gsel.on{background:linear-gradient(120deg,rgba(84,245,166,.2),rgba(255,194,75,.18));border-color:var(--green);color:#fff}
+.gsel .t{font-weight:700;display:block}
+.gsel .s{font-size:10px;color:var(--ink-faint)}
 .game-shell{display:grid;grid-template-columns:1fr 280px;gap:18px;align-items:start}
 .arcade{border:2px solid var(--green);border-radius:16px;background:linear-gradient(180deg,#06140e,#04050c);position:relative;overflow:hidden;box-shadow:0 0 30px rgba(84,245,166,.15) inset}
-.arcade .hud{display:flex;gap:16px;align-items:center;padding:10px 14px;border-bottom:1px solid rgba(84,245,166,.25);font-family:var(--mono);font-size:12px}
+.arcade .hud{display:flex;gap:14px;align-items:center;padding:10px 14px;border-bottom:1px solid rgba(84,245,166,.25);font-family:var(--mono);font-size:12px;flex-wrap:wrap}
 .arcade .hud .x{color:var(--ink-faint)}.arcade .hud b{color:var(--green)}
 .arcade .hud .lives{margin-left:auto;color:var(--red);letter-spacing:2px}
-#gamePlay{position:relative;height:240px;overflow:hidden}
-.falling{position:absolute;left:50%;top:0;transform:translateX(-50%);font-family:var(--mono);font-weight:700;font-size:clamp(16px,3vw,24px);
-  color:#04060e;background:linear-gradient(120deg,var(--green),var(--amber));padding:8px 16px;border-radius:10px;white-space:nowrap;box-shadow:0 6px 20px rgba(0,0,0,.4)}
+#gamePlay{position:relative;min-height:250px;overflow:hidden}
+.falling{position:absolute;left:50%;top:0;transform:translateX(-50%);font-family:var(--mono);font-weight:700;font-size:clamp(15px,2.6vw,22px);color:#04060e;background:linear-gradient(120deg,var(--green),var(--amber));padding:8px 16px;border-radius:10px;white-space:nowrap;box-shadow:0 6px 20px rgba(0,0,0,.4)}
 #gameMsg{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;flex-direction:column;text-align:center;padding:20px;font-family:var(--mono)}
 #gameMsg h3{font-size:22px;color:var(--green);margin-bottom:8px}
-#gameMsg p{color:var(--ink-dim);font-size:13px;margin-bottom:14px;max-width:300px}
+#gameMsg p{color:var(--ink-dim);font-size:13px;margin-bottom:14px;max-width:320px}
 #gameChoices{display:grid;gap:8px;padding:12px 14px;border-top:1px solid rgba(84,245,166,.25)}
+#gameChoices:empty{display:none}
 .choice{font-family:var(--sans);font-size:13.5px;text-align:left;padding:11px 14px;border-radius:10px;border:1px solid var(--line-strong);background:var(--panel);color:var(--ink);cursor:pointer;transition:.12s}
 .choice:hover{background:var(--panel-2);border-color:var(--green)}
 .choice.right{background:rgba(84,245,166,.25);border-color:var(--green)}
 .choice.wrong{background:rgba(255,93,108,.2);border-color:var(--red)}
+/* match game */
+.match-cols{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:14px}
+.mcard{font-family:var(--sans);font-size:12.5px;text-align:left;padding:10px 12px;border-radius:10px;border:1px solid var(--line-strong);background:var(--panel);color:var(--ink);cursor:pointer;transition:.12s;min-height:48px}
+.mcard.term{font-family:var(--mono);font-weight:700;color:var(--amber)}
+.mcard:hover{border-color:var(--green)}
+.mcard.sel{background:rgba(84,245,166,.18);border-color:var(--green)}
+.mcard.lock{opacity:.45;cursor:default;border-color:var(--green);background:rgba(84,245,166,.12)}
+.mcard.bad{border-color:var(--red);background:rgba(255,93,108,.15)}
+/* climb */
+.climb-stage{padding:26px 18px;text-align:center;font-family:var(--mono)}
+.climb-stage .grade{font-size:12px;letter-spacing:.18em;color:var(--amber);text-transform:uppercase}
+.climb-stage .ladder-vis{margin:12px 0;font-size:16px;letter-spacing:4px}
+.climb-stage .prompt{font-family:var(--sans);font-size:17px;color:#fff;margin:14px auto;max-width:360px}
 .game-side{border:1px solid var(--line);border-radius:14px;background:var(--panel);padding:16px}
 .game-side h4{font-family:var(--mono);font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--ink-faint);margin-bottom:10px}
 .game-side p{font-size:13px;color:var(--ink-dim);margin-bottom:10px}
@@ -127,8 +135,14 @@ section{padding:50px 0}
 
 /* survey */
 .survey{border:1px solid var(--line-strong);border-radius:var(--radius);background:linear-gradient(180deg,var(--panel-2),var(--panel));padding:24px}
-.q{padding:16px 0;border-bottom:1px solid var(--line)}
-.q:last-of-type{border-bottom:none}
+.live-bar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:18px;padding:12px 14px;border:1px solid var(--line);border-radius:12px;background:var(--space-2)}
+.live-bar .dot{width:9px;height:9px;border-radius:50%;background:var(--ink-faint)}
+.live-bar.on .dot{background:var(--green);box-shadow:0 0 10px var(--green)}
+.live-bar .st{font-family:var(--mono);font-size:11px;color:var(--ink-dim)}
+.live-bar .st b{color:var(--green)}
+.live-bar input{flex:1;min-width:200px;font-family:var(--mono);font-size:12px;color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:8px 10px}
+.live-bar input:focus{outline:none;border-color:var(--green)}
+.q{padding:16px 0;border-bottom:1px solid var(--line)}.q:last-of-type{border-bottom:none}
 .q .qt{font-family:var(--mono);font-size:14px;color:#fff;margin-bottom:10px}
 .q .qt .num{color:var(--green);margin-right:8px}
 .opts{display:flex;gap:8px;flex-wrap:wrap}
@@ -147,55 +161,56 @@ section{padding:50px 0}
 .toast.show{display:block}
 .note-box{margin-top:16px;border:1px dashed var(--line-strong);border-radius:12px;padding:14px;font-size:12.5px;color:var(--ink-dim)}
 .note-box b{color:var(--amber);font-family:var(--mono)}
+.note-box code{font-family:var(--mono);color:var(--cyan);font-size:11.5px}
 
 footer{border-top:1px solid var(--line);margin-top:40px;padding:30px 0 60px;color:var(--ink-faint);font-size:12px}
 footer .wrap{display:flex;gap:20px;flex-wrap:wrap;justify-content:space-between}
 
 @media(max-width:880px){.hero{grid-template-columns:1fr}.hero .mascot{order:-1}.ladder{grid-template-columns:repeat(2,1fr)}nav.top-nav{display:none}}
-@media print{body::after{display:none}.btn,nav,.cta-row,.survey-actions{display:none!important}}
+@media print{body::after{display:none}.btn,nav,.cta-row,.survey-actions,.gselect{display:none!important}}
 </style>
 </head>
 <body>
 
 <header class="top">
   <div class="wrap">
-    <div class="brand"><span class="dot"></span> THE <b>LEARNING LAB</b></div>
+    <div class="brand">
+      <svg width="26" height="26" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="18" fill="#0a1830" stroke="#54f5a6" stroke-width="2"/><circle cx="14" cy="17" r="5" fill="#04060e" stroke="#33f0ff"/><circle cx="26" cy="17" r="5" fill="#04060e" stroke="#33f0ff"/><circle cx="14" cy="17" r="2" fill="#33f0ff"/><circle cx="26" cy="17" r="2" fill="#33f0ff"/><path d="M20 22 l-4 5 8 0z" fill="#ffc24b"/></svg>
+      THE <b>LEARNING LAB</b>
+    </div>
     <nav class="top-nav">
       <a class="home" href="index.html">⟵ Roadmap</a>
       <a href="#ladder">The Ladder</a>
       <a href="#bridge">Curriculum Bridge</a>
-      <a href="#game">Minigame</a>
+      <a href="#game">Arcade</a>
       <a href="#survey">Survey</a>
     </nav>
   </div>
 </header>
 
-<!-- HERO -->
 <div class="wrap hero">
   <div>
     <div class="kicker">Understanding First · the product wedge</div>
     <h1>Decode the jargon.<br>Free the understanding.</h1>
-    <p>Built in the spirit of '90s edutainment like <em>JumpStart</em> — playful, grade-by-grade, and unafraid to make hard things obvious. We don't just sell a curriculum. We <strong>translate</strong>: take the institutional jargon of public standards, show the homeschool parallel, then strip it down to the common-sense truth a kid (or a parent) can actually feel. Do that well enough, for long enough, and the translation <em>becomes</em> the standard.</p>
+    <p>Built in the spirit of '90s edutainment like <em>JumpStart</em> — playful, grade-by-grade, unafraid to make hard things obvious. We don't just sell a curriculum; we <strong>translate</strong>: take the jargon of public standards, show the homeschool parallel, then strip it to the common-sense truth a kid (or a parent) can feel. Do that well enough, for long enough, and the translation <em>becomes</em> the standard.</p>
     <div class="cta-row">
       <button class="btn primary" onclick="document.getElementById('bridge').scrollIntoView({behavior:'smooth'})">▶ Try the Curriculum Bridge</button>
-      <button class="btn" onclick="document.getElementById('game').scrollIntoView({behavior:'smooth'})">🎮 Play Jargon Buster</button>
+      <button class="btn" onclick="document.getElementById('game').scrollIntoView({behavior:'smooth'})">🎮 Open the Arcade</button>
     </div>
   </div>
   <div class="mascot" id="mascot"></div>
 </div>
 
-<!-- LADDER -->
 <section id="ladder">
   <div class="wrap">
     <div class="sec-head"><h2><span class="n">01</span>The Ladder</h2>
-      <p>How a translation tool becomes a company becomes the standard — with the real competitors at each rung, because a healthy market is contested.</p></div>
+      <p>How a translation tool becomes a company becomes the standard — with real competitors at each rung, because a healthy market is contested.</p></div>
     <div class="divider" style="margin-bottom:22px"></div>
     <div class="ladder" id="ladder-grid"></div>
-    <p style="margin-top:20px;color:var(--ink-dim);font-size:14px">This ladder is the education layer of the larger <a href="index.html">cubicle-to-OASIS roadmap</a> — Stage 4 is literally a <strong style="color:var(--cyan)">GSS-seed</strong>: the open, free-to-enter learning commons inside the OASIS, vs. the metered, test-prep-mill <strong style="color:var(--red)">IOI</strong> version.</p>
+    <p style="margin-top:20px;color:var(--ink-dim);font-size:14px">This ladder is the education layer of the larger <a href="index.html">cubicle-to-OASIS roadmap</a> — Stage 4 is literally a <strong style="color:var(--cyan)">GSS-seed</strong>: the open, free-to-enter learning commons, vs. the metered test-prep-mill <strong style="color:var(--red)">IOI</strong> version.</p>
   </div>
 </section>
 
-<!-- BRIDGE -->
 <section id="bridge">
   <div class="wrap">
     <div class="sec-head"><h2><span class="n">02</span>The Curriculum Bridge</h2>
@@ -205,42 +220,39 @@ footer .wrap{display:flex;gap:20px;flex-wrap:wrap;justify-content:space-between}
       <div class="filter" id="subjFilter"><span class="lab">Subject</span></div>
     </div>
     <div class="bridge-grid" id="bridge-grid"></div>
+    <p style="margin-top:12px;font-family:var(--mono);font-size:11px;color:var(--ink-faint)" id="bridgeCount"></p>
   </div>
 </section>
 
-<!-- MINIGAME -->
 <section id="game">
   <div class="wrap">
-    <div class="sec-head"><h2><span class="n">03</span>Jargon Buster <span style="font-size:14px;color:var(--ink-faint)">— a JumpStart-spirit minigame</span></h2>
-      <p>A jargon term drops. Tap its plain-English meaning before it lands. Three lives. It speeds up. This is a playable test of the "learning by doing" UI.</p></div>
+    <div class="sec-head"><h2><span class="n">03</span>The Arcade <span style="font-size:14px;color:var(--ink-faint)">— JumpStart-spirit minigames</span></h2>
+      <p>Three ways to play, all powered by the bridge. Pick a grade band (higher → lower, just like JumpStart) and a game.</p></div>
+    <div class="controls-row"><div class="filter" id="bandFilter"><span class="lab">Grade band</span></div></div>
+    <div class="gselect" id="gselect"></div>
     <div class="game-shell">
       <div class="arcade">
-        <div class="hud"><span class="x">SCORE</span> <b id="gScore">0</b> <span class="x" style="margin-left:10px">LV</span> <b id="gLevel">1</b> <span class="lives" id="gLives">♥♥♥</span></div>
+        <div class="hud"><span class="x">SCORE</span> <b id="gScore">0</b> <span class="x" id="gMetaLbl">LV</span> <b id="gMeta">1</b> <span class="lives" id="gLives">♥♥♥</span></div>
         <div id="gamePlay">
-          <div id="gameMsg">
-            <h3>JARGON BUSTER</h3>
-            <p>Decode falling education-speak into plain meaning. Ready, player?</p>
-            <button class="btn primary" id="gStart">▶ Start</button>
-          </div>
+          <div id="gameMsg"><h3 id="gTitle">THE ARCADE</h3><p id="gIntro">Pick a game above. Every term is real classroom jargon — the game just hands you the plain version.</p><button class="btn primary" id="gStart">▶ Start</button></div>
         </div>
         <div id="gameChoices"></div>
       </div>
       <div class="game-side">
-        <h4>Why this exists</h4>
-        <p>The fastest way to prove "understanding first" is to make decoding <em>fun</em>. Every term here is real classroom jargon — the game just hands you the plain version.</p>
+        <h4>How it teaches</h4>
+        <p id="gHelp">"Understanding first" works best when decoding is <em>fun</em>. Pick a game and a grade band to begin.</p>
         <p class="hs">High score: <span id="gHigh">0</span></p>
-        <h4 style="margin-top:14px">Test notes</h4>
-        <p style="font-size:12px">Tap your reaction in the survey below — speed, clarity, difficulty. That feedback shapes the real build.</p>
+        <h4 style="margin-top:14px">Test it</h4>
+        <p style="font-size:12px">Rate the feel in the survey below — speed, clarity, difficulty. That feedback shapes the real build.</p>
       </div>
     </div>
   </div>
 </section>
 
-<!-- SURVEY -->
 <section id="survey">
   <div class="wrap">
     <div class="sec-head"><h2><span class="n">04</span>Discovery Survey</h2>
-      <p>The "send it out and learn first" instrument. Fillable now; responses save locally and export to CSV/JSON. See the note at the bottom for going live.</p></div>
+      <p>The "send it out and learn first" instrument. Fillable now; responses save locally and can POST live to any form backend.</p></div>
     <div class="survey" id="survey-root"></div>
   </div>
 </section>
@@ -248,7 +260,7 @@ footer .wrap{display:flex;gap:20px;flex-wrap:wrap;justify-content:space-between}
 <footer>
   <div class="wrap">
     <div class="mono">THE LEARNING LAB — understanding first · part of Ready Player Roadmap</div>
-    <div class="mono">Offline · responses stored in your browser · <span id="saveState">no responses yet</span></div>
+    <div class="mono">Offline-first · <span id="saveState">no responses yet</span></div>
   </div>
 </footer>
 
@@ -256,8 +268,9 @@ footer .wrap{display:flex;gap:20px;flex-wrap:wrap;justify-content:space-between}
 const $=(s,r=document)=>r.querySelector(s);
 const $$=(s,r=document)=>[...r.querySelectorAll(s)];
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]];}return a;};
 
-/* ===================== MASCOT (test image) ===================== */
+/* ===================== MASCOT ===================== */
 $('#mascot').innerHTML=`
 <svg width="200" height="220" viewBox="0 0 200 220" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Sage, a friendly owl-bot guide holding a lantern">
   <defs>
@@ -265,21 +278,14 @@ $('#mascot').innerHTML=`
     <linearGradient id="bod" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#16314f"/><stop offset="1" stop-color="#0a1830"/></linearGradient>
   </defs>
   <ellipse cx="100" cy="205" rx="46" ry="8" fill="#000" opacity=".35"/>
-  <!-- antenna -->
   <line x1="100" y1="40" x2="100" y2="20" stroke="#54f5a6" stroke-width="3"/><circle cx="100" cy="16" r="6" fill="#54f5a6"><animate attributeName="opacity" values="1;.3;1" dur="2s" repeatCount="indefinite"/></circle>
-  <!-- body -->
   <path d="M55 70 Q100 30 145 70 Q160 150 100 185 Q40 150 55 70 Z" fill="url(#bod)" stroke="#54f5a6" stroke-width="2"/>
-  <!-- belly -->
   <path d="M76 110 Q100 95 124 110 Q128 150 100 168 Q72 150 76 110 Z" fill="#0c2440" stroke="#33f0ff" stroke-width="1.5" opacity=".8"/>
-  <!-- eyes -->
   <circle cx="82" cy="92" r="18" fill="#04060e" stroke="#33f0ff" stroke-width="2"/><circle cx="118" cy="92" r="18" fill="#04060e" stroke="#33f0ff" stroke-width="2"/>
   <circle cx="85" cy="90" r="7" fill="#33f0ff"><animate attributeName="r" values="7;7;2;7" dur="4s" repeatCount="indefinite"/></circle>
   <circle cx="115" cy="90" r="7" fill="#33f0ff"><animate attributeName="r" values="7;7;2;7" dur="4s" repeatCount="indefinite"/></circle>
-  <!-- beak -->
   <path d="M100 104 l-8 10 16 0 z" fill="#ffc24b"/>
-  <!-- ear tufts -->
   <path d="M62 66 l-8 -20 18 10z" fill="#16314f" stroke="#54f5a6"/><path d="M138 66 l8 -20 -18 10z" fill="#16314f" stroke="#54f5a6"/>
-  <!-- lantern -->
   <line x1="150" y1="130" x2="150" y2="150" stroke="#9fb0d8" stroke-width="2"/>
   <rect x="138" y="150" width="24" height="30" rx="4" fill="#0a1830" stroke="#ffc24b"/>
   <circle cx="150" cy="165" r="9" fill="url(#lan)"><animate attributeName="opacity" values="1;.6;1" dur="2.5s" repeatCount="indefinite"/></circle>
@@ -288,101 +294,61 @@ $('#mascot').innerHTML=`
 
 /* ===================== LADDER ===================== */
 const LADDER=[
-  ['STAGE 1','THE DECODER','Free jargon-to-plain translation (the Bridge). Build trust by making the system legible — no sales pitch, just clarity.','vs Khan Academy, ChatGPT explainers, parent forums','--cyan'],
+  ['STAGE 1','THE DECODER','Free jargon-to-plain translation (the Bridge). Build trust by making the system legible — no pitch, just clarity.','vs Khan Academy, ChatGPT explainers, parent forums','--cyan'],
   ['STAGE 2','THE PLAYGROUND','Apps, games & minigames in the JumpStart spirit. Understanding becomes play; play becomes retention.','vs IXL, Prodigy, Outschool, ABCmouse','--green'],
-  ['STAGE 3','THE PARALLEL','A full homeschool-parallel program mapped to every public standard, so families can switch without fear of "falling behind."','vs Time4Learning, Prenda, classical/Charlotte Mason','--amber'],
-  ['STAGE 4','THE STANDARD','Portable, recognized mastery records. The common-sense framing becomes the default — the open learning commons of the OASIS.','vs accreditors, state standards boards, an "IOI" test-prep mill','--violet']
+  ['STAGE 3','THE PARALLEL','A full homeschool-parallel program mapped to every public standard, so families switch without fear of "falling behind."','vs Time4Learning, Prenda, classical / Charlotte Mason','--amber'],
+  ['STAGE 4','THE STANDARD','Portable, recognized mastery records. The common-sense framing becomes the default — the open learning commons of the OASIS.','vs accreditors, standards boards, an "IOI" test-prep mill','--violet']
 ];
-$('#ladder-grid').innerHTML=LADDER.map((r,i)=>`
-  <div class="rung" style="--accent:var(${r[4]})">
-    <div class="step">${r[0]}</div><h3>${r[1]}</h3><p>${r[2]}</p>
-    <div class="rivals">CONTESTED BY: ${r[3]}</div>
-    ${i<LADDER.length-1?'<div class="arrow">→</div>':''}
-  </div>`).join('');
+$('#ladder-grid').innerHTML=LADDER.map((r,i)=>`<div class="rung" style="--accent:var(${r[4]})"><div class="step">${r[0]}</div><h3>${r[1]}</h3><p>${r[2]}</p><div class="rivals">CONTESTED BY: ${r[3]}</div>${i<LADDER.length-1?'<div class="arrow">→</div>':''}</div>`).join('');
 
-/* ===================== CURRICULUM BRIDGE ===================== */
+/* ===================== CURRICULUM BRIDGE (deepened) =====================
+   each entry: subj, grade, code, std, home, truth, g:[shortTerm, shortPlain] */
 const BRIDGE=[
-  {subj:'Math',grade:'Pre-K',code:'Number Sense',
-    std:`Subitizing — instantly recognizing the quantity of a small set without counting one-by-one.`,
-    home:`Roll dice and dominoes; flash finger patterns; "how many dots?" with no counting allowed. (Math-U-See / RightStart style.)`,
-    truth:`Just SEEING that it's three. You already do it with dice. We're training the eye to trust the number.`},
-  {subj:'Math',grade:'K–2',code:'CCSS.MATH.K.OA.A.3',
-    std:`Decompose numbers / number bonds — break a number into part-pairs (e.g., 7 = 5 + 2).`,
-    home:`Snap LEGO bricks or count beans into two cups; say "5 and 2 make 7." Concrete first, symbols later.`,
-    truth:`Every number is made of smaller numbers. Once a kid feels that 7 is "5 and 2," addition and subtraction stop being scary.`},
-  {subj:'Math',grade:'3–5',code:'CCSS.MATH.3.OA.A.1',
-    std:`Interpret products of whole numbers — interpret 5 × 7 as the total in 5 groups of 7.`,
-    home:`Make real arrays: 5 baskets, 7 apples each. Skip-count and circle the groups before writing "5 × 7."`,
-    truth:`Multiplication is just fast adding of equal piles. 5 baskets of 7 apples = 35 apples. That's all "times" means.`},
-  {subj:'Math',grade:'3–5',code:'CCSS.MATH.3.NF.A.3',
-    std:`Recognize and generate equivalent fractions (e.g., 1/2 = 2/4 = 4/8).`,
-    home:`Cut the same pizza/paper different ways; lay fraction strips side by side until they line up.`,
-    truth:`The same amount, cut differently. Half a pizza is half a pizza whether it's 1 big slice or 4 small ones.`},
-  {subj:'Math',grade:'6–8',code:'CCSS.MATH.6.RP.A.1',
-    std:`Understand ratios and proportional relationships between quantities.`,
-    home:`Cook with it: "2 cups flour per 1 cup sugar." Double the recipe and keep the ratio.`,
-    truth:`A ratio is a "for every / per." Miles per hour, price per ounce. It's how two things travel together.`},
-  {subj:'Math',grade:'6–8',code:'CCSS.MATH.8.EE.B.5',
-    std:`Graph proportional relationships, interpreting the unit rate as the slope.`,
-    home:`Track allowance over weeks on graph paper; ask "how much does the line climb each step?"`,
-    truth:`Slope is just how fast the line climbs — a steady rate of change, like $/hour at a job.`},
-
-  {subj:'Reading',grade:'Pre-K',code:'Phonological Awareness',
-    std:`Phonological awareness — hearing and manipulating the sound units inside spoken words.`,
-    home:`Rhyme games, clap the syllables in names, "what sound does 'sun' start with?" — ears before eyes.`,
-    truth:`Hearing the little sounds inside words. Before reading letters, kids learn that words are made of sounds.`},
-  {subj:'Reading',grade:'K–2',code:'CCSS.ELA.RF.1.3',
-    std:`Phonics & decoding — apply letter-sound correspondences to decode words.`,
-    home:`Sound it out: tap each letter sound, then blend. Use a simple phonics ladder (Logic of English / AAR).`,
-    truth:`Letters make sounds; you blend the sounds into the word. "Decoding" just means sounding it out.`},
-  {subj:'Reading',grade:'K–2',code:'High-Frequency Words',
-    std:`Recognize grade-appropriate irregularly spelled / high-frequency ("sight") words.`,
-    home:`A small wall of words you just know on sight — the, was, said — practiced daily in 2-minute bursts.`,
-    truth:`Words you know instantly without sounding out, because they break the rules (the, was). Memorize, don't decode.`},
-  {subj:'Reading',grade:'3–5',code:'CCSS.ELA.RI.4.2',
-    std:`Determine the main idea and explain how key details support it.`,
-    home:`After a chapter: "what's it mostly about?" then "what three things prove it?" Say it in one sentence.`,
-    truth:`What's it mostly about — and what in the text proves it. The headline plus the evidence.`},
-  {subj:'Reading',grade:'3–5',code:'CCSS.ELA.RL.5.1',
-    std:`Draw inferences from a text and cite the textual evidence that supports them.`,
-    home:`"How do we know the character is scared? Point to the words." Reading between lines, then proving it.`,
-    truth:`Reading between the lines — but proving your hunch with the actual words on the page.`},
-  {subj:'Reading',grade:'6–8',code:'CCSS.ELA.RI.7.6',
-    std:`Determine an author's purpose and analyze the rhetorical techniques used.`,
-    home:`Ask of any ad or article: "why'd they write this, and what trick are they using on me?"`,
-    truth:`Why did they write it — to inform, persuade, or entertain — and what moves did they pull to do it?`},
-
-  {subj:'Science',grade:'K–2',code:'NGSS 2-PS1-1',
-    std:`Plan and conduct an investigation to describe and classify materials by observable properties.`,
-    home:`Sort the junk drawer: hard/soft, rough/smooth, sink/float. Describe before you explain.`,
-    truth:`Noticing and describing stuff — color, size, does it float. Science starts with just paying attention.`},
-  {subj:'Science',grade:'3–5',code:'NGSS 3-5 (Practice)',
-    std:`Plan a fair test — control variables so only one factor changes at a time.`,
-    home:`Grow two plants, change ONE thing (water vs. no water), keep everything else equal. Watch and record.`,
-    truth:`Test one thing at a time, keep the rest the same. That's a "fair test" — how you know what actually caused it.`},
-  {subj:'Science',grade:'6–8',code:'NGSS MS (Nature of Science)',
-    std:`Distinguish a hypothesis from a scientific theory.`,
-    home:`"A guess you can test" vs. "a big explanation proven over and over." Use gravity vs. a lunch-time guess.`,
-    truth:`A hypothesis is a guess you can test. A theory is a big idea proven again and again — NOT "just a theory."`},
-
-  {subj:'Learning Skills',grade:'All',code:'Parent-Facing Jargon',
-    std:`Executive function & self-regulation — planning, focus, working memory, impulse control.`,
-    home:`Visual checklists, timers, and "first/then" routines. Coach the brain like a muscle, out loud.`,
-    truth:`Running your own brain: planning, focusing, not flipping out. Being your own coach.`},
-  {subj:'Learning Skills',grade:'All',code:'Parent-Facing Jargon',
-    std:`Scaffolding — temporary support that's gradually removed as the learner gains independence.`,
-    home:`Do it WITH them, then beside them, then watch them. Pull the support as they get steady.`,
-    truth:`Training wheels for thinking — help you slowly take away once they've got it.`},
-  {subj:'Learning Skills',grade:'All',code:'Parent-Facing Jargon',
-    std:`Differentiated instruction — adapting content, process, and product to learner needs.`,
-    home:`Same goal, different roads: read it, draw it, build it, or talk it out — whatever clicks for the kid.`,
-    truth:`Teaching the same thing different ways for different kids. One size never fit all.`}
+  // ---- Math ----
+  {subj:'Math',grade:'Pre-K',code:'Number Sense',std:`Subitizing — instantly recognizing the quantity of a small set without counting.`,home:`Roll dice & dominoes; flash finger patterns; "how many dots?" with no counting allowed.`,truth:`Just SEEING that it's three. You already do it with dice. We train the eye to trust the number.`,g:['Subitizing','See how many at a glance, no counting']},
+  {subj:'Math',grade:'K–2',code:'CCSS.MATH.K.OA.A.3',std:`Decompose numbers / number bonds — break a number into part-pairs (7 = 5 + 2).`,home:`Snap LEGO bricks into two piles; say "5 and 2 make 7." Concrete first, symbols later.`,truth:`Every number is made of smaller numbers. Feel that 7 is "5 and 2" and arithmetic stops being scary.`,g:['Number bonds','Breaking a number into parts (7 = 5+2)']},
+  {subj:'Math',grade:'K–2',code:'CCSS.MATH.1.NBT.B.2',std:`Understand place value — tens and ones in two-digit numbers.`,home:`Bundle 10 straws with a rubber band; "13 is one ten and three ones." Money works too.`,truth:`Where a digit sits changes what it's worth. 13 = one dime and three pennies.`,g:['Place value','Where a digit sits = what it is worth']},
+  {subj:'Math',grade:'3–5',code:'CCSS.MATH.3.OA.A.1',std:`Interpret products of whole numbers — 5 × 7 as the total in 5 groups of 7.`,home:`Make real arrays: 5 baskets, 7 apples each. Skip-count, circle the groups, then write "5 × 7."`,truth:`Multiplication is fast adding of equal piles. 5 baskets of 7 apples = 35. That's all "times" means.`,g:['Multiplication','Fast adding of equal groups']},
+  {subj:'Math',grade:'3–5',code:'CCSS.MATH.3.MD.C.5',std:`Recognize area as the number of unit squares covering a shape.`,home:`Tile a book cover with sticky notes; count them; then "length × width" is the shortcut.`,truth:`Area = how many squares cover it. Tiles on a floor. Length × width is just the fast count.`,g:['Area','How many squares cover it']},
+  {subj:'Math',grade:'3–5',code:'CCSS.MATH.3.NF.A.3',std:`Recognize and generate equivalent fractions (1/2 = 2/4 = 4/8).`,home:`Cut the same pizza different ways; lay fraction strips side by side until they line up.`,truth:`The same amount, cut differently. Half a pizza is half whether it's 1 big slice or 4 small ones.`,g:['Equivalent fractions','Same amount, cut differently (1/2 = 2/4)']},
+  {subj:'Math',grade:'6–8',code:'CCSS.MATH.6.RP.A.1',std:`Understand ratios and proportional relationships between quantities.`,home:`Cook with it: "2 cups flour per 1 cup sugar." Double the recipe, keep the ratio.`,truth:`A ratio is a "per / for every." Miles per hour, price per ounce — how two things travel together.`,g:['Ratio','A "per" / "for every" comparison']},
+  {subj:'Math',grade:'6–8',code:'CCSS.MATH.6.NS.C.5',std:`Understand positive and negative integers in real-world contexts.`,home:`Use a thermometer and a "money owed" jar; below zero and in-the-hole are negatives.`,truth:`Negative numbers are just "below zero" or "owing." Debt and cold weather, written with a minus.`,g:['Integers','Below zero / owing (negative numbers)']},
+  {subj:'Math',grade:'6–8',code:'CCSS.MATH.8.EE.B.5',std:`Graph proportional relationships, interpreting the unit rate as the slope.`,home:`Track allowance over weeks on graph paper; ask "how much does the line climb each step?"`,truth:`Slope is how fast the line climbs — a steady rate, like dollars per hour at a job.`,g:['Slope','How fast a line climbs (a steady rate)']},
+  {subj:'Math',grade:'9–12',code:'CCSS.MATH.HSF.IF.A.1',std:`Understand a function: each input maps to exactly one output.`,home:`A vending machine — press B4, get one specific snack. Same input, same output, every time.`,truth:`A function is a machine: one input → one output. Press the button, get the snack.`,g:['Function','A machine: one input → one output']},
+  {subj:'Math',grade:'9–12',code:'CCSS.MATH.HSF.IF.C.7a',std:`Graph quadratic functions; identify the parabola and its vertex.`,home:`Toss a ball and trace its path in the air; that arch is the parabola.`,truth:`A parabola is the U-shaped arc of anything you throw. The vertex is the top of the toss.`,g:['Parabola','The U-shaped arc of a thrown ball']},
+  // ---- Reading / ELA ----
+  {subj:'Reading',grade:'Pre-K',code:'Print Awareness',std:`Print awareness — books are read left-to-right, top-to-bottom; print carries meaning.`,home:`Run your finger under the words as you read aloud; let them "read" the pictures.`,truth:`The marks on the page — not the pictures — carry the story, and they go left to right.`,g:['Print awareness','The words carry the story, left to right']},
+  {subj:'Reading',grade:'Pre-K',code:'Phonological Awareness',std:`Phonological awareness — hearing and manipulating the sounds inside spoken words.`,home:`Rhyme games, clap the syllables in names, "what sound does 'sun' start with?" — ears before eyes.`,truth:`Hearing the little sounds inside words. Before letters, kids learn words are made of sounds.`,g:['Phonological awareness','Hearing the sounds inside words']},
+  {subj:'Reading',grade:'K–2',code:'CCSS.ELA.RF.1.3',std:`Phonics & decoding — apply letter-sound correspondences to read words.`,home:`Tap each letter sound, then blend. Use a simple phonics ladder.`,truth:`Letters make sounds; you blend the sounds into the word. "Decoding" just means sounding it out.`,g:['Phonics','Sounding words out from letter sounds']},
+  {subj:'Reading',grade:'K–2',code:'High-Frequency Words',std:`Recognize irregularly spelled, high-frequency ("sight") words on sight.`,home:`A small wall of words you just know — the, was, said — practiced in 2-minute bursts.`,truth:`Words you know instantly without sounding out, because they break the rules (the, was). Memorize them.`,g:['Sight words','Words you know instantly (the, was)']},
+  {subj:'Reading',grade:'3–5',code:'CCSS.ELA.RI.4.2',std:`Determine the main idea and explain how key details support it.`,home:`After a chapter: "what's it mostly about?" then "what three things prove it?"`,truth:`What's it mostly about — plus what in the text proves it. The headline and the evidence.`,g:['Main idea','What it is mostly about']},
+  {subj:'Reading',grade:'3–5',code:'CCSS.ELA.RL.5.1',std:`Draw inferences from a text and cite the evidence that supports them.`,home:`"How do we know the character is scared? Point to the words." Hunch, then proof.`,truth:`Reading between the lines — but proving your hunch with the actual words on the page.`,g:['Inference','Reading between the lines (with proof)']},
+  {subj:'Reading',grade:'6–8',code:'CCSS.ELA.RL.6.2',std:`Determine the theme of a text and how it develops over the work.`,home:`Ask "what's the life-lesson under the plot?" Compare it across two stories.`,truth:`Theme is the life-lesson hiding under the plot — what the story is really about.`,g:['Theme','The life-lesson under the plot']},
+  {subj:'Reading',grade:'6–8',code:'CCSS.ELA.RI.7.6',std:`Determine an author's purpose and analyze the rhetorical techniques used.`,home:`Ask of any ad: "why'd they write this, and what trick are they using on me?"`,truth:`Why did they write it — inform, persuade, or entertain — and what moves did they pull?`,g:["Author's purpose",'Why they wrote it (inform/persuade/entertain)']},
+  {subj:'Reading',grade:'9–12',code:'CCSS.ELA.RI.9-10.6',std:`Analyze rhetorical appeals — ethos, pathos, logos.`,home:`Label a speech: where does it use trust, feelings, or logic to win you over?`,truth:`Three ways to convince: ethos (trust me), pathos (feel this), logos (the logic). Spot all three.`,g:['Ethos/pathos/logos','Convincing by trust, feelings, or logic']},
+  {subj:'Reading',grade:'9–12',code:'CCSS.ELA.W.9-10.7',std:`Conduct research and synthesize multiple sources, citing them.`,home:`Read 3 articles, then write YOUR point using all three — with credit to each.`,truth:`Synthesis = weaving several sources into your own point, giving each one credit.`,g:['Synthesis','Weaving sources into your own point']},
+  // ---- Science ----
+  {subj:'Science',grade:'K–2',code:'NGSS K-LS1',std:`Distinguish living things from nonliving by their characteristics.`,home:`Sort photos: does it eat, grow, make more of itself? Then it's alive.`,truth:`Alive = it eats, grows, and makes babies. A rock doesn't; a hamster does.`,g:['Living vs nonliving','Does it eat, grow, reproduce?']},
+  {subj:'Science',grade:'K–2',code:'NGSS 2-PS1-1',std:`Investigate and classify materials by observable properties.`,home:`Sort the junk drawer: hard/soft, rough/smooth, sink/float. Describe before explaining.`,truth:`Noticing and describing stuff — color, size, does it float. Science starts with paying attention.`,g:['Observation','Noticing & describing carefully']},
+  {subj:'Science',grade:'3–5',code:'NGSS 3-5 Practice',std:`Plan a fair test — control variables so only one factor changes.`,home:`Grow two plants, change ONE thing (water vs none), keep the rest equal. Record it.`,truth:`Change one thing, keep the rest the same. A "fair test" is how you know what caused it.`,g:['Fair test','Change one thing, keep the rest equal']},
+  {subj:'Science',grade:'6–8',code:'NGSS MS-LS2-3',std:`Trace energy and matter through a food web / ecosystem.`,home:`Draw arrows "who eats whom" from grass → rabbit → fox. Follow the energy up.`,truth:`A food web is just who-eats-whom — energy passed up the chain from sun to plant to predator.`,g:['Food web','Who eats whom (energy up the chain)']},
+  {subj:'Science',grade:'6–8',code:'Nature of Science',std:`Distinguish a hypothesis from a scientific theory.`,home:`"A guess you can test" vs "a big idea proven over and over." Don't confuse them.`,truth:`A hypothesis is a guess you can test. A theory is proven again and again — NOT "just a theory."`,g:['Hypothesis','A guess you can test']},
+  {subj:'Science',grade:'9–12',code:'NGSS HS-LS1-5',std:`Explain photosynthesis and cellular respiration as energy processes.`,home:`Plant makes sugar from sun + air; we burn sugar for energy. Reverse recipes.`,truth:`Plants make food from sunlight; we burn food for energy. Opposite recipes that power life.`,g:['Photosynthesis','Plants make food from sunlight']},
+  {subj:'Science',grade:'9–12',code:'NGSS Crosscutting',std:`Develop and use scientific models to test and explain phenomena.`,home:`Build a model: a map, a diagram, a simulation — simple enough to play "what if" with.`,truth:`A model is a simplified stand-in (like a map) you can test ideas on without the real thing.`,g:['Scientific model','A testable simplified stand-in (a map)']},
+  // ---- Social Studies / Econ ----
+  {subj:'Social Studies',grade:'6–8',code:'Economics',std:`Understand supply and demand and how they set price.`,home:`Run a lemonade stand; raise the price when there's a heat wave and a line.`,truth:`Price goes up when many want the few, down when there's plenty. That's supply and demand.`,g:['Supply & demand','Price reflects how scarce vs wanted it is']},
+  {subj:'Social Studies',grade:'9–12',code:'Economics',std:`Analyze opportunity cost in decision-making.`,home:`Every "yes" is a "no" to something else — list what you gave up for your last choice.`,truth:`Opportunity cost = what you give up to get something. The real price of any choice.`,g:['Opportunity cost','What you give up to get something']},
+  // ---- Learning Skills (parent-facing jargon) ----
+  {subj:'Learning Skills',grade:'All',code:'Parent-Facing Jargon',std:`Executive function & self-regulation — planning, focus, working memory, impulse control.`,home:`Visual checklists, timers, "first/then" routines. Coach the brain like a muscle, out loud.`,truth:`Running your own brain: planning, focusing, not flipping out. Being your own coach.`,g:['Executive function','Being your own brain-coach']},
+  {subj:'Learning Skills',grade:'All',code:'Parent-Facing Jargon',std:`Scaffolding — temporary support gradually removed as the learner gains independence.`,home:`Do it WITH them, then beside them, then watch. Pull the support as they get steady.`,truth:`Training wheels for thinking — help you slowly take away once they've got it.`,g:['Scaffolding','Training wheels for thinking']},
+  {subj:'Learning Skills',grade:'All',code:'Parent-Facing Jargon',std:`Differentiated instruction — adapting content, process, and product to learner needs.`,home:`Same goal, different roads: read it, draw it, build it, or talk it out.`,truth:`Teaching the same thing different ways for different kids. One size never fit all.`,g:['Differentiation','Same goal, different roads for different kids']},
+  {subj:'Learning Skills',grade:'All',code:'Parent-Facing Jargon',std:`Metacognition — awareness and regulation of one's own thinking and learning.`,home:`Ask "how did you figure that out?" Name the strategy so they can reuse it.`,truth:`Thinking about your own thinking — noticing HOW you learn so you can do it on purpose.`,g:['Metacognition','Thinking about your own thinking']},
+  {subj:'Learning Skills',grade:'All',code:'Parent-Facing Jargon',std:`Formative vs summative assessment — ongoing check-ins vs a final evaluation.`,home:`Daily "show me" beats one big scary test. Adjust as you go.`,truth:`Formative = check-ins along the way; summative = the big final. One steers, one scores.`,g:['Formative vs summative','Check-ins along the way vs the final test']}
 ];
 
 let fGrade='All grades', fSubj='All subjects';
-const GRADES=['All grades','Pre-K','K–2','3–5','6–8','All'];
+const GRADES=['All grades','Pre-K','K–2','3–5','6–8','9–12','All'];
 const SUBJECTS=['All subjects',...[...new Set(BRIDGE.map(b=>b.subj))]];
-
 function renderFilters(){
   $('#gradeFilter').innerHTML='<span class="lab">Grade</span>'+GRADES.map(g=>`<span class="pill ${g===fGrade?'on':''}" data-g="${esc(g)}">${esc(g)}</span>`).join('');
   $('#subjFilter').innerHTML='<span class="lab">Subject</span>'+SUBJECTS.map(s=>`<span class="pill ${s===fSubj?'on':''}" data-s="${esc(s)}">${esc(s)}</span>`).join('');
@@ -392,129 +358,206 @@ function renderFilters(){
 function renderBridge(){
   const rows=BRIDGE.filter(b=>(fGrade==='All grades'||b.grade===fGrade)&&(fSubj==='All subjects'||b.subj===fSubj));
   $('#bridge-grid').innerHTML=rows.length?rows.map(b=>`
-    <div class="bcard">
-      <div class="head">
-        <span class="subj">${esc(b.subj)}</span>
-        <span class="meta">${esc(b.code)}</span>
-        <span class="gband">Grade ${esc(b.grade)}</span>
-      </div>
+    <div class="bcard"><div class="head"><span class="subj">${esc(b.subj)}</span><span class="meta">${esc(b.code)}</span><span class="gband">Grade ${esc(b.grade)}</span></div>
       <div class="bcols">
         <div class="bcol public"><div class="ctag"><span class="d"></span>Public standard</div><p>${esc(b.std)}</p></div>
         <div class="bcol home"><div class="ctag"><span class="d"></span>Homeschool parallel</div><p>${esc(b.home)}</p></div>
         <div class="bcol truth"><div class="ctag"><span class="d"></span>Common-sense truth</div><p>${esc(b.truth)}</p></div>
-      </div>
-    </div>`).join('')
+      </div></div>`).join('')
     :`<p style="color:var(--ink-faint);font-family:var(--mono);font-size:13px">No entries for that combo — try another filter.</p>`;
+  $('#bridgeCount').textContent=rows.length+' of '+BRIDGE.length+' entries shown';
 }
 
-/* ===================== MINIGAME: JARGON BUSTER ===================== */
-const TERMS=[
-  ['Subitizing','Just SEEING how many, without counting'],
-  ['Phonics','Sounding words out from letter sounds'],
-  ['Sight words','Words you know instantly (the, was)'],
-  ['Scaffolding','Training wheels for thinking'],
-  ['Inference','Reading between the lines (with proof)'],
-  ['Number bonds','Breaking a number into parts (7 = 5+2)'],
-  ['Equivalent fractions','Same amount, cut differently (1/2 = 2/4)'],
-  ['Slope','How fast a line climbs (a steady rate)'],
-  ['Hypothesis','A guess you can test'],
-  ['Main idea','What it is mostly about'],
-  ['Executive function','Being your own brain-coach'],
-  ['Ratio','A "per" / "for every" comparison'],
-  ['Decompose','Break a number into smaller numbers'],
-  ['Fair test','Change one thing, keep the rest equal']
+/* ===================== THE ARCADE (3 games, grade-banded) ===================== */
+const BANDS=['All bands','Pre-K','K–2','3–5','6–8','9–12'];
+const ORDER=['Pre-K','K–2','3–5','6–8','9–12']; // easy -> hard, for Grade Climb
+let curBand='All bands';
+const HS_KEY='lab.arcade.high.v2';
+let activeGame=null;
+let S={}; // active game state
+
+function poolFor(band){
+  const items=BRIDGE.map(b=>({term:b.g[0],plain:b.g[1],band:b.grade,subj:b.subj}));
+  if(band==='All bands')return items;
+  const f=items.filter(it=>it.band===band||it.band==='All');
+  return f.length>=4?f:items;
+}
+function band1(band){ // single-band pool incl. "All"
+  return BRIDGE.map(b=>({term:b.g[0],plain:b.g[1],band:b.grade,subj:b.subj})).filter(it=>it.band===band||it.band==='All');
+}
+
+const GAMES=[
+  ['buster','Jargon Buster','catch the falling term'],
+  ['match','Match-Up','pair jargon to plain'],
+  ['climb','Grade Climb','level up the grades']
 ];
-const HS_KEY='lab.jargonbuster.high';
-let G={score:0,lives:3,level:1,active:false,cur:null,pos:0,raf:null,speed:0.35};
-
-function gShuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]];}return a;}
-function gHud(){$('#gScore').textContent=G.score;$('#gLevel').textContent=G.level;$('#gLives').textContent='♥'.repeat(G.lives)+'♡'.repeat(3-G.lives);}
+function renderBandFilter(){
+  $('#bandFilter').innerHTML='<span class="lab">Grade band</span>'+BANDS.map(b=>`<span class="pill ${b===curBand?'on':''}" data-b="${esc(b)}">${esc(b)}</span>`).join('');
+  $$('#bandFilter .pill').forEach(p=>p.onclick=()=>{curBand=p.dataset.b;renderBandFilter();if(activeGame)startGame(activeGame);});
+}
+function renderGameSelect(){
+  $('#gselect').innerHTML=GAMES.map(g=>`<button class="gsel ${g[0]===activeGame?'on':''}" data-g="${g[0]}"><span class="t">${g[1]}</span><span class="s">${g[2]}</span></button>`).join('');
+  $$('#gselect .gsel').forEach(b=>b.onclick=()=>{activeGame=b.dataset.g;renderGameSelect();showStartScreen();});
+}
+function hud(score,metaLbl,meta,lives){
+  $('#gScore').textContent=score;$('#gMetaLbl').textContent=metaLbl;$('#gMeta').textContent=meta;
+  $('#gLives').textContent=lives==null?'':('♥'.repeat(Math.max(0,lives))+'♡'.repeat(Math.max(0,3-lives)));
+}
 function gHigh(){$('#gHigh').textContent=localStorage.getItem(HS_KEY)||0;}
+function saveHigh(score){const b=Math.max(+(localStorage.getItem(HS_KEY)||0),score);localStorage.setItem(HS_KEY,b);gHigh();return b;}
+function clearGame(){if(S.raf)cancelAnimationFrame(S.raf);if(S.timer)clearInterval(S.timer);S={};}
 
-function gStart(){
-  G={score:0,lives:3,level:1,active:true,cur:null,pos:0,raf:null,speed:0.35};
-  gHud();$('#gameMsg').style.display='none';gNext();
+function showStartScreen(){
+  clearGame();
+  const intro={buster:'A jargon term drops. Tap its plain meaning before it lands. 3 lives, speeds up.',
+    match:'Pair each jargon term with its plain meaning. Clear the board fast.',
+    climb:'Start easy, climb the grades. One right answer levels you up. 3 strikes and you stop.'}[activeGame]||'Pick a game above.';
+  const help={buster:'Reaction + recognition. Great for drilling vocabulary fast.',
+    match:'Builds the term↔meaning link directly — the core of the bridge.',
+    climb:'Mirrors JumpStart\'s grade ladder: master a band, move up.'}[activeGame]||'Pick a game and a grade band to begin.';
+  $('#gHelp').innerHTML=help;
+  $('#gamePlay').innerHTML=`<div id="gameMsg"><h3>${activeGame?esc(GAMES.find(g=>g[0]===activeGame)[1]):'THE ARCADE'}</h3><p>${esc(intro)}</p><button class="btn primary" id="gStart">▶ Start</button></div>`;
+  $('#gameChoices').innerHTML='';
+  hud(0,'LV','1',activeGame==='climb'?null:3);
+  if(activeGame==='climb')hud(0,'GRADE','Pre-K',3);
+  $('#gStart').onclick=()=>startGame(activeGame);
 }
-function gNext(){
-  if(!G.active)return;
-  cancelAnimationFrame(G.raf);
-  const term=TERMS[Math.random()*TERMS.length|0];
-  G.cur=term;G.pos=0;
-  const wrongs=gShuffle(TERMS.filter(t=>t[0]!==term[0])).slice(0,2);
-  const choices=gShuffle([term,...wrongs]);
-  $('#gamePlay').innerHTML=`<div class="falling" id="falling">${esc(term[0])}</div><div id="gameMsg" style="display:none"></div>`;
-  $('#gameChoices').innerHTML=choices.map((c,i)=>`<button class="choice" data-plain="${esc(c[1])}">${esc(c[1])}</button>`).join('');
-  $$('#gameChoices .choice').forEach(b=>b.onclick=()=>gAnswer(b.dataset.plain,b));
+function startGame(which){activeGame=which;renderGameSelect();
+  if(which==='buster')buster_start();
+  else if(which==='match')match_start();
+  else if(which==='climb')climb_start();
+}
+
+/* ---- GAME 1: Jargon Buster (falling) ---- */
+function buster_start(){clearGame();S={mode:'buster',score:0,lives:3,level:1,pos:0,cur:null,raf:null,speed:0.35};
+  hud(0,'LV',1,3);$('#gameMsg')&&($('#gameMsg').style.display='none');buster_next();}
+function buster_next(){
+  if(S.mode!=='buster')return;if(S.raf)cancelAnimationFrame(S.raf);
+  const pool=poolFor(curBand);const term=pool[Math.random()*pool.length|0];S.cur=term;S.pos=0;
+  const wrongs=shuffle(pool.filter(t=>t.plain!==term.plain)).slice(0,2);
+  const choices=shuffle([term,...wrongs]);
+  $('#gamePlay').innerHTML=`<div class="falling" id="falling">${esc(term.term)}</div>`;
+  $('#gameChoices').innerHTML=choices.map(c=>`<button class="choice" data-plain="${esc(c.plain)}">${esc(c.plain)}</button>`).join('');
+  $$('#gameChoices .choice').forEach(b=>b.onclick=()=>buster_answer(b.dataset.plain,b));
   let last=performance.now();
-  const step=(now)=>{
-    if(!G.active)return;
-    const dt=now-last;last=now;
-    G.pos+=G.speed*(dt/16.7)*(1+(G.level-1)*0.18);
-    const el=$('#falling');
-    if(el){el.style.top=Math.min(G.pos,100)+'%';}
-    if(G.pos>=100){gMiss();return;}
-    G.raf=requestAnimationFrame(step);
-  };
-  G.raf=requestAnimationFrame(step);
+  const step=now=>{if(S.mode!=='buster')return;const dt=now-last;last=now;
+    S.pos+=S.speed*(dt/16.7)*(1+(S.level-1)*0.18);const el=$('#falling');if(el)el.style.top=Math.min(S.pos,100)+'%';
+    if(S.pos>=100){buster_loseLife();return;}S.raf=requestAnimationFrame(step);};
+  S.raf=requestAnimationFrame(step);
 }
-function gAnswer(plain,btn){
-  if(!G.active||!G.cur)return;
-  cancelAnimationFrame(G.raf);
-  if(plain===G.cur[1]){
-    G.score+=10;if(G.score%50===0)G.level++;
-    if(btn)btn.classList.add('right');
-    gHud();setTimeout(gNext,260);
+function buster_answer(plain,btn){
+  if(S.mode!=='buster'||!S.cur)return;cancelAnimationFrame(S.raf);
+  if(plain===S.cur.plain){S.score+=10;if(S.score%50===0)S.level++;if(btn)btn.classList.add('right');hud(S.score,'LV',S.level,S.lives);setTimeout(buster_next,240);}
+  else{if(btn)btn.classList.add('wrong');$$('#gameChoices .choice').forEach(b=>{if(b.dataset.plain===S.cur.plain)b.classList.add('right');});buster_loseLife();}
+}
+function buster_loseLife(){S.lives--;hud(S.score,'LV',S.level,S.lives);if(S.lives<=0)gameOver(S.score,`You decoded ${S.score} points of jargon.`);else setTimeout(buster_next,480);}
+
+/* ---- GAME 2: Match-Up (pairs) ---- */
+function match_start(){clearGame();
+  const pool=shuffle(poolFor(curBand)).slice(0,5);
+  S={mode:'match',score:0,pairs:pool.length,done:0,sel:null,t0:Date.now()};
+  const terms=shuffle(pool.map((p,i)=>({...p,id:i})));
+  const plains=shuffle(pool.map((p,i)=>({...p,id:i})));
+  hud(0,'PAIRS',S.pairs,null);
+  $('#gamePlay').innerHTML=`<div class="match-cols">
+    <div id="mTerms">${terms.map(t=>`<div class="mcard term" data-id="${t.id}">${esc(t.term)}</div>`).join('')}</div>
+    <div id="mPlains">${plains.map(p=>`<div class="mcard plain" data-id="${p.id}">${esc(p.plain)}</div>`).join('')}</div></div>`;
+  $('#gameChoices').innerHTML='';
+  $$('#mTerms .mcard').forEach(el=>el.onclick=()=>match_pick('term',el));
+  $$('#mPlains .mcard').forEach(el=>el.onclick=()=>match_pick('plain',el));
+}
+function match_pick(col,el){
+  if(S.mode!=='match'||el.classList.contains('lock'))return;
+  if(!S.sel){S.sel={col,id:+el.dataset.id,el};el.classList.add('sel');return;}
+  if(S.sel.col===col){S.sel.el.classList.remove('sel');S.sel={col,id:+el.dataset.id,el};el.classList.add('sel');return;}
+  // different columns -> check match by id
+  if(S.sel.id===+el.dataset.id){
+    S.sel.el.classList.remove('sel');S.sel.el.classList.add('lock');el.classList.add('lock');
+    S.score+=20;S.done++;hud(S.score,'PAIRS',S.pairs-S.done,null);S.sel=null;
+    if(S.done>=S.pairs){const secs=((Date.now()-S.t0)/1000).toFixed(1);const bonus=Math.max(0,100-Math.round(secs)*3);S.score+=bonus;gameOver(S.score,`Cleared ${S.pairs} pairs in ${secs}s. Speed bonus +${bonus}.`);}
   }else{
-    if(btn)btn.classList.add('wrong');
-    $$('#gameChoices .choice').forEach(b=>{if(b.dataset.plain===G.cur[1])b.classList.add('right');});
-    gLoseLife();
+    const a=S.sel.el,b=el;a.classList.add('bad');b.classList.add('bad');
+    setTimeout(()=>{a.classList.remove('bad','sel');b.classList.remove('bad');},420);S.sel=null;
   }
 }
-function gMiss(){gLoseLife();}
-function gLoseLife(){
-  G.lives--;gHud();
-  if(G.lives<=0){gOver();}else{setTimeout(gNext,500);}
-}
-function gOver(){
-  G.active=false;cancelAnimationFrame(G.raf);
-  const high=+(localStorage.getItem(HS_KEY)||0);
-  const best=Math.max(high,G.score);localStorage.setItem(HS_KEY,best);gHigh();
-  $('#gamePlay').innerHTML=`<div id="gameMsg"><h3>GAME OVER</h3><p>You decoded <b style="color:var(--amber)">${G.score}</b> points of jargon.${G.score>=high&&G.score>0?' New high score! 🏆':''}</p><button class="btn primary" id="gRestart">▶ Play again</button></div>`;
-  $('#gameChoices').innerHTML='';
-  $('#gRestart').onclick=gStart;
-}
-$('#gStart').onclick=gStart;
-window.__lab={gStart,gAnswer,getState:()=>G}; // test hooks
 
-/* ===================== SURVEY ===================== */
+/* ---- GAME 3: Grade Climb (escalating MCQ) ---- */
+function climb_start(){clearGame();S={mode:'climb',score:0,lives:3,bi:0,cur:null};
+  hud(0,'GRADE',ORDER[0],3);climb_next();}
+function climb_next(){
+  if(S.mode!=='climb')return;
+  const band=ORDER[Math.min(S.bi,ORDER.length-1)];
+  let pool=band1(band);if(pool.length<3)pool=BRIDGE.map(b=>({term:b.g[0],plain:b.g[1]}));
+  const item=pool[Math.random()*pool.length|0];S.cur=item;
+  const all=BRIDGE.map(b=>({term:b.g[0],plain:b.g[1]}));
+  const wrongs=shuffle(all.filter(t=>t.term!==item.term)).slice(0,2);
+  const choices=shuffle([item,...wrongs]);
+  hud(S.score,'GRADE',band,S.lives);
+  $('#gamePlay').innerHTML=`<div class="climb-stage"><div class="grade">Grade band · ${esc(band)}</div>
+    <div class="ladder-vis">${ORDER.map((g,i)=>i<=S.bi?'▮':'▯').join(' ')}</div>
+    <div class="prompt">Which term means:<br><strong style="color:var(--amber)">"${esc(item.plain)}"</strong>?</div></div>`;
+  $('#gameChoices').innerHTML=choices.map(c=>`<button class="choice" data-term="${esc(c.term)}">${esc(c.term)}</button>`).join('');
+  $$('#gameChoices .choice').forEach(b=>b.onclick=()=>climb_answer(b.dataset.term,b));
+}
+function climb_answer(term,btn){
+  if(S.mode!=='climb'||!S.cur)return;
+  if(term===S.cur.term){S.score+=10*(S.bi+1);if(btn)btn.classList.add('right');S.bi=Math.min(S.bi+1,ORDER.length-1);
+    setTimeout(climb_next,420);
+  }else{if(btn)btn.classList.add('wrong');$$('#gameChoices .choice').forEach(b=>{if(b.dataset.term===S.cur.term)b.classList.add('right');});
+    S.lives--;hud(S.score,'GRADE',ORDER[Math.min(S.bi,ORDER.length-1)],S.lives);
+    if(S.lives<=0){const reached=ORDER[Math.min(S.bi,ORDER.length-1)];gameOver(S.score,`You climbed to ${reached}. Score ${S.score}.`);}else setTimeout(climb_next,700);}
+}
+
+/* ---- shared game over ---- */
+function gameOver(score,msg){
+  const high=+(localStorage.getItem(HS_KEY)||0);const best=saveHigh(score);clearGame();S={};
+  $('#gamePlay').innerHTML=`<div id="gameMsg"><h3>GAME OVER</h3><p>${esc(msg)}${score>=high&&score>0?' 🏆 New high score!':''}</p><button class="btn primary" id="gAgain">▶ Play again</button></div>`;
+  $('#gameChoices').innerHTML='';
+  $('#gAgain').onclick=()=>startGame(activeGame);
+}
+
+/* test hooks */
+window.__lab={
+  setBand:b=>{curBand=b;renderBandFilter();},
+  start:startGame,getState:()=>S,
+  busterAnswer:(p)=>buster_answer(p,null),
+  matchPickById:(col,id)=>{const sel=`#${col==='term'?'mTerms':'mPlains'} .mcard[data-id="${id}"]`;const el=$(sel);if(el)match_pick(col,el);},
+  climbAnswer:(t)=>climb_answer(t,null)
+};
+
+/* ===================== SURVEY (live-capable) ===================== */
 const SURVEY=[
   {id:'role',type:'single',q:'Which best describes you?',opts:['Parent','Educator / teacher','Homeschooler','Student','Just curious']},
   {id:'setup',type:'single',q:'Your current schooling setup?',opts:['Public school','Private school','Homeschool','Hybrid / microschool','Considering a switch']},
   {id:'grades',type:'multi',q:'Which grade bands do you care about?',opts:['Pre-K','K–2','3–5','6–8','9–12']},
   {id:'jargon',type:'single',q:'Educational jargon makes me feel…',opts:['Confident','Mostly fine','Frequently lost','It is a real barrier']},
   {id:'bridge_rate',type:'rate',q:'How useful is the Curriculum Bridge idea?',min:1,max:5,labels:['Not for me','Game-changer']},
-  {id:'mascot_rate',type:'rate',q:'Rate the mascot "Sage" (a UI/test-image check)',min:1,max:5,labels:['Drop it','Love it']},
+  {id:'game_rate',type:'rate',q:'How fun / clear was the Arcade?',min:1,max:5,labels:['Skip it','Loved it']},
+  {id:'mascot_rate',type:'rate',q:'Rate the mascot "Sage" (a UI / test-image check)',min:1,max:5,labels:['Drop it','Love it']},
   {id:'use',type:'multi',q:'Which would you actually use?',opts:['Jargon decoder','Minigames','Full homeschool-parallel curriculum','Progress / mastery records']},
   {id:'pay',type:'single',q:'Would you pay for this?',opts:['Free only','A few $/mo','$10–20/mo','Whatever it is worth']},
-  {id:'feedback',type:'text',q:'Anything else? (the minigame, the bridge, the vision)'},
+  {id:'feedback',type:'text',q:'Anything else? (the games, the bridge, the vision)'},
   {id:'email',type:'line',q:'Email for early access (optional)'}
 ];
-const SV_KEY='lab.survey.responses.v1';
+const SV_KEY='lab.survey.responses.v1', EP_KEY='lab.survey.endpoint';
 let answers={};
-
 function getResponses(){try{return JSON.parse(localStorage.getItem(SV_KEY))||[];}catch(e){return[];}}
+function endpoint(){return (localStorage.getItem(EP_KEY)||'').trim();}
+
 function renderSurvey(){
-  $('#survey-root').innerHTML=SURVEY.map((q,i)=>{
+  const ep=endpoint();
+  $('#survey-root').innerHTML=`
+    <div class="live-bar ${ep?'on':''}" id="liveBar">
+      <span class="dot"></span>
+      <span class="st">${ep?'LIVE — submissions POST to your endpoint <b>and</b> save locally':'OFFLINE — submissions save locally only'}</span>
+      <input type="text" id="svEndpoint" placeholder="Paste a Formspree URL or webhook to go live…" value="${esc(ep)}" />
+    </div>`+
+    SURVEY.map((q,i)=>{
     let ctrl='';
-    if(q.type==='single'||q.type==='multi'){
-      ctrl=`<div class="opts" data-id="${q.id}" data-type="${q.type}">${q.opts.map(o=>`<span class="opt ${q.type==='multi'?'multi':''}" data-v="${esc(o)}">${esc(o)}</span>`).join('')}</div>`;
-    }else if(q.type==='rate'){
-      ctrl=`<div class="rate"><input type="range" min="${q.min}" max="${q.max}" value="${(q.min+q.max)/2|0}" data-id="${q.id}"><span class="rv" data-for="${q.id}">${(q.min+q.max)/2|0} / ${q.max}</span></div><div style="display:flex;justify-content:space-between;font-family:var(--mono);font-size:10px;color:var(--ink-faint);margin-top:4px"><span>${esc(q.labels[0])}</span><span>${esc(q.labels[1])}</span></div>`;
-    }else if(q.type==='text'){
-      ctrl=`<textarea rows="3" data-id="${q.id}" placeholder="Type here…"></textarea>`;
-    }else if(q.type==='line'){
-      ctrl=`<input type="text" data-id="${q.id}" placeholder="you@email.com" />`;
-    }
+    if(q.type==='single'||q.type==='multi'){ctrl=`<div class="opts" data-id="${q.id}" data-type="${q.type}">${q.opts.map(o=>`<span class="opt ${q.type==='multi'?'multi':''}" data-v="${esc(o)}">${esc(o)}</span>`).join('')}</div>`;}
+    else if(q.type==='rate'){ctrl=`<div class="rate"><input type="range" min="${q.min}" max="${q.max}" value="${(q.min+q.max)/2|0}" data-id="${q.id}"><span class="rv" data-for="${q.id}">${(q.min+q.max)/2|0} / ${q.max}</span></div><div style="display:flex;justify-content:space-between;font-family:var(--mono);font-size:10px;color:var(--ink-faint);margin-top:4px"><span>${esc(q.labels[0])}</span><span>${esc(q.labels[1])}</span></div>`;}
+    else if(q.type==='text'){ctrl=`<textarea rows="3" data-id="${q.id}" placeholder="Type here…"></textarea>`;}
+    else if(q.type==='line'){ctrl=`<input type="text" data-id="${q.id}" placeholder="you@email.com" />`;}
     return `<div class="q"><div class="qt"><span class="num">Q${i+1}</span>${esc(q.q)}</div>${ctrl}</div>`;
   }).join('')+`
     <div class="survey-actions">
@@ -525,59 +568,39 @@ function renderSurvey(){
       <span class="count" id="svCount"></span>
     </div>
     <div class="toast" id="svToast"></div>
-    <div class="note-box"><b>GOING LIVE:</b> this survey runs fully offline today (responses saved in your browser). To actually <em>send it out</em>, host this file on any static host (Netlify/GitHub Pages) and POST submissions to a free form backend (Formspree, Google Forms, or a serverless function). I can wire that up on request — and I can also generate the questionnaire as a real Google Form or a polished one-pager via Canva.</div>`;
+    <div class="note-box"><b>SEND IT OUT (3 steps):</b> ① Host this folder free on <code>GitHub Pages</code> or <code>Netlify</code> (drag-and-drop). ② Create a free form at <code>formspree.io</code> (or any webhook / serverless function) and copy its URL. ③ Paste that URL in the bar above — every submission then POSTs there as JSON <em>and</em> is backed up locally. I can also generate this as a real Google Form or a polished Canva one-pager once your Canva quota resets.</div>`;
 
-  // single/multi handlers
-  $$('#survey-root .opts').forEach(grp=>{
-    const id=grp.dataset.id,type=grp.dataset.type;
-    $$('.opt',grp).forEach(o=>o.onclick=()=>{
-      if(type==='single'){$$('.opt',grp).forEach(x=>x.classList.remove('on'));o.classList.add('on');answers[id]=o.dataset.v;}
-      else{o.classList.toggle('on');answers[id]=$$('.opt.on',grp).map(x=>x.dataset.v);}
-    });
-  });
-  $$('#survey-root input[type=range]').forEach(r=>{
-    answers[r.dataset.id]=+r.value;
-    r.oninput=()=>{answers[r.dataset.id]=+r.value;$(`.rv[data-for="${r.dataset.id}"]`).textContent=r.value+' / '+r.max;};
-  });
-  $$('#survey-root textarea, #survey-root input[type=text]').forEach(t=>t.oninput=()=>answers[t.dataset.id]=t.value);
-  $('#svSubmit').onclick=submitSurvey;
-  $('#svCsv').onclick=exportCSV;
-  $('#svJson').onclick=exportSurveyJSON;
-  $('#svClear').onclick=clearSurvey;
+  $('#svEndpoint').oninput=e=>{localStorage.setItem(EP_KEY,e.target.value.trim());const on=!!e.target.value.trim();$('#liveBar').classList.toggle('on',on);$('#liveBar .st').innerHTML=on?'LIVE — submissions POST to your endpoint <b>and</b> save locally':'OFFLINE — submissions save locally only';};
+  $$('#survey-root .opts').forEach(grp=>{const id=grp.dataset.id,type=grp.dataset.type;
+    $$('.opt',grp).forEach(o=>o.onclick=()=>{if(type==='single'){$$('.opt',grp).forEach(x=>x.classList.remove('on'));o.classList.add('on');answers[id]=o.dataset.v;}else{o.classList.toggle('on');answers[id]=$$('.opt.on',grp).map(x=>x.dataset.v);}});});
+  $$('#survey-root input[type=range]').forEach(r=>{answers[r.dataset.id]=+r.value;r.oninput=()=>{answers[r.dataset.id]=+r.value;$(`.rv[data-for="${r.dataset.id}"]`).textContent=r.value+' / '+r.max;};});
+  $$('#survey-root textarea, #survey-root .q input[type=text]').forEach(t=>t.oninput=()=>answers[t.dataset.id]=t.value);
+  $('#svSubmit').onclick=submitSurvey;$('#svCsv').onclick=exportCSV;$('#svJson').onclick=exportSurveyJSON;$('#svClear').onclick=clearSurvey;
   updateCount();
 }
-function updateCount(){
-  const n=getResponses().length;
-  $('#svCount').textContent=n+' response'+(n===1?'':'s')+' stored';
-  $('#saveState').textContent=n?(n+' response'+(n===1?'':'s')+' saved'):'no responses yet';
-}
-function toast(msg){const t=$('#svToast');t.textContent=msg;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),2600);}
+function updateCount(){const n=getResponses().length;$('#svCount').textContent=n+' response'+(n===1?'':'s')+' stored';$('#saveState').textContent=n?(n+' response'+(n===1?'':'s')+' saved'):'no responses yet';}
+function toast(m){const t=$('#svToast');t.textContent=m;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),3000);}
 function submitSurvey(){
   if(!answers.role){toast('Pick at least Q1 (who you are) first.');return;}
-  const all=getResponses();
-  all.push({...answers,_ts:new Date().toISOString()});
-  localStorage.setItem(SV_KEY,JSON.stringify(all));
-  answers={};renderSurvey();toast('Thanks! Response saved locally. ('+all.length+' total)');
+  const rec={...answers,_ts:new Date().toISOString()};
+  const all=getResponses();all.push(rec);localStorage.setItem(SV_KEY,JSON.stringify(all));
+  const ep=endpoint();answers={};
+  if(ep){
+    Promise.resolve().then(()=>fetch(ep,{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify(rec)}))
+      .then(res=>{renderSurvey();toast(res&&res.ok?`Sent live + saved locally (${all.length}). 🎉`:`Saved locally; endpoint replied ${res?res.status:'?'}.`);})
+      .catch(()=>{renderSurvey();toast('Saved locally; live send failed (offline or bad URL).');});
+    toast('Submitting…');
+  }else{renderSurvey();toast(`Thanks! Saved locally (${all.length}). Add an endpoint above to send live.`);}
 }
-function exportSurveyJSON(){
-  const blob=new Blob([JSON.stringify({survey:'learning-lab-discovery',exported:new Date().toISOString(),responses:getResponses()},null,2)],{type:'application/json'});
-  dl(blob,'lab-survey-responses.json');
-}
-function exportCSV(){
-  const rows=getResponses();
-  const cols=['_ts',...SURVEY.map(q=>q.id)];
-  const head=cols.join(',');
-  const body=rows.map(r=>cols.map(c=>{
-    let v=r[c];if(Array.isArray(v))v=v.join(' | ');if(v==null)v='';
-    v=String(v).replace(/"/g,'""');return /[",\n]/.test(v)?`"${v}"`:v;
-  }).join(',')).join('\n');
-  dl(new Blob([head+'\n'+body],{type:'text/csv'}),'lab-survey-responses.csv');
-}
+function exportSurveyJSON(){dl(new Blob([JSON.stringify({survey:'learning-lab-discovery',exported:new Date().toISOString(),responses:getResponses()},null,2)],{type:'application/json'}),'lab-survey-responses.json');}
+function exportCSV(){const rows=getResponses();const cols=['_ts',...SURVEY.map(q=>q.id)];const head=cols.join(',');
+  const body=rows.map(r=>cols.map(c=>{let v=r[c];if(Array.isArray(v))v=v.join(' | ');if(v==null)v='';v=String(v).replace(/"/g,'""');return /[",\n]/.test(v)?`"${v}"`:v;}).join(',')).join('\n');
+  dl(new Blob([head+'\n'+body],{type:'text/csv'}),'lab-survey-responses.csv');}
 function clearSurvey(){if(confirm('Delete all stored survey responses?')){localStorage.removeItem(SV_KEY);renderSurvey();toast('Cleared.');}}
 function dl(blob,name){const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;a.click();URL.revokeObjectURL(a.href);}
 
 /* boot */
-renderFilters();renderBridge();gHud();gHigh();renderSurvey();
+renderFilters();renderBridge();renderBandFilter();renderGameSelect();gHigh();showStartScreen();renderSurvey();
 $$('nav.top-nav a[href^="#"]').forEach(a=>a.onclick=e=>{e.preventDefault();$(a.getAttribute('href')).scrollIntoView({behavior:'smooth'});});
 </script>
 </body>
