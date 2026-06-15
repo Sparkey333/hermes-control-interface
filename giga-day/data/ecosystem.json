@@ -1,0 +1,103 @@
+{
+  "_note": "Real Sparkey333 GitHub repos mapped onto the Giga-Day pipeline. 'fit' is how cleanly the repo slots into that stage. 'connect' is the concrete way to wire it. Edit freely as the constellation evolves.",
+  "_generated": "2026-06-15",
+  "stages": [
+    { "key": "research", "label": "Deep Research", "icon": "🔬" },
+    { "key": "decide", "label": "Decide / Spectrum", "icon": "🎯" },
+    { "key": "build", "label": "Build the Entity", "icon": "🛠️" },
+    { "key": "publish", "label": "Publish to Stores", "icon": "🚀" },
+    { "key": "market", "label": "Marketing / Content", "icon": "📣" },
+    { "key": "command", "label": "Command / Orchestrate", "icon": "🛰️" },
+    { "key": "gatekeeper", "label": "Gatekeeper / Security", "icon": "🛡️" }
+  ],
+  "links": [
+    {
+      "repo": "IterationZ-ResearchAI", "stage": "research", "fit": "perfect", "private": true,
+      "role": "The deep-research engine Giga-Day hands its research prompt to.",
+      "why": "Iterative multi-level checking of prompts & calcs, base-assumption research, cited archives — exactly the 'replace heuristics with cited figures' job.",
+      "connect": "Send Giga-Day's deepResearchPrompt as the IterationZ entry task; pipe its cited brief back into the gig's research record."
+    },
+    {
+      "repo": "AI-Business-Builder", "stage": "build", "fit": "perfect", "private": true,
+      "role": "Turns the chosen option into a real entity (email, website, socials, avatar, logo).",
+      "why": "Its stated purpose IS Giga-Day's downstream: idea → real business with the whole shebang.",
+      "connect": "Hand off {gig, selectedVehicle, buildPrompt, listingPrompt} as the AI-Business-Builder intake brief."
+    },
+    {
+      "repo": "Merchantz", "stage": "publish", "fit": "strong", "private": true,
+      "role": "Camera-first multi-marketplace cross-listing (eBay, Reverb, Etsy, FB, etc.).",
+      "why": "When the vehicle is commerce/maker, Merchantz is the publish step — AI drafts & prices listings everywhere.",
+      "connect": "For commerce/maker vehicles, forward product details + listingPrompt to Merchantz for cross-listing."
+    },
+    {
+      "repo": "SPARKY-AI-Agentic-Builds", "stage": "build", "fit": "strong", "private": true,
+      "role": "Library of agentic team builds across Claude/ChatGPT/Replit.",
+      "why": "Reusable agent crews to execute the build prompt without starting from scratch.",
+      "connect": "Match the vehicle to an existing agent crew; reuse instead of rebuilding."
+    },
+    {
+      "repo": "VoltroZ-Rasp-Pi-Arduino-Transform-Connect-AI-5", "stage": "build", "fit": "adjacent", "private": true,
+      "role": "Five specialized LLMs combining like Voltron for multi-angle execution.",
+      "why": "Good for hard build/research tasks needing several perspectives and critique.",
+      "connect": "Route high-stakes decisions through VoltroZ for adversarial review before committing."
+    },
+    {
+      "repo": "VideoZ-Film", "stage": "market", "fit": "strong", "private": true,
+      "role": "Film/YouTube/podcast video editing, FX, and AI generation.",
+      "why": "Produces the trailer/launch video the social sprint needs.",
+      "connect": "Feed the social calendar's video slots to VideoZ-Film for cut-down assets."
+    },
+    {
+      "repo": "Codex-Video-Clipper-Maker", "stage": "market", "fit": "adjacent", "private": true,
+      "role": "Codex-driven video clipping/generation.",
+      "why": "Short-form clip engine for TikTok/Reels distribution.",
+      "connect": "Generate vertical clips from any long asset for the 7-day sprint."
+    },
+    {
+      "repo": "MirrorZ-Sunzo-MusicAI", "stage": "market", "fit": "adjacent", "private": true,
+      "role": "AI music generation.",
+      "why": "Original audio/jingles for trailers and content without licensing risk.",
+      "connect": "Request a theme track keyed to the product's vibe."
+    },
+    {
+      "repo": "Orrery", "stage": "command", "fit": "candidate-NEXT", "private": true,
+      "role": "One command center for every project — local repos, GitHub, Claude Code session history.",
+      "why": "Strongest candidate for the 'NEXT app' Giga-Day reports up to: a living dashboard over all projects.",
+      "connect": "Emit a Giga-Day 'promote' intent into Orrery so a forged gig appears as a tracked project."
+    },
+    {
+      "repo": "GoldenClaw-best-openclaw-installer", "stage": "command", "fit": "strong", "private": true,
+      "role": "Mission control / dashboard, explicitly 'Hermes-like'.",
+      "why": "Sits beside the Hermes Control Interface as orchestration surface.",
+      "connect": "Register Giga-Day as a panel/tool within the GoldenClaw mission control."
+    },
+    {
+      "repo": "master-dev-suite", "stage": "build", "fit": "adjacent", "private": true,
+      "role": "Master developer suite (JS).",
+      "why": "Shared dev tooling/scaffolding the build step can lean on.",
+      "connect": "Use as the scaffolding source when a vehicle needs a real codebase."
+    },
+    {
+      "repo": "giga-nite", "stage": "decide", "fit": "sibling", "private": true,
+      "role": "Sibling 'giga-' app (TypeScript).",
+      "why": "Shares the 'Giga' family naming — likely a complementary node in the same product line.",
+      "connect": "Align naming/branding and share the gig schema so the two interoperate."
+    },
+    {
+      "repo": "jarvis", "stage": "gatekeeper", "fit": "candidate-RIKU", "private": true,
+      "role": "Personal assistant project.",
+      "why": "Plausible home for 'RIKU the Gatekeeper' — the assistant that gates actions on your terminal.",
+      "connect": "Send Giga-Day 'gate-request' intents here for approval before any external/spend action."
+    },
+    {
+      "repo": "Golden-Tutorial", "stage": "build", "fit": "adjacent", "private": true,
+      "role": "Step-by-step guided app builder using industry best practices.",
+      "why": "When you want to build it yourself with guidance instead of full handoff.",
+      "connect": "Pass the build prompt as a guided-tutorial track."
+    }
+  ],
+  "exampleProducts": {
+    "_note": "Existing game/product repos a Giga-Day 'game' or 'commerce' vehicle could productize — e.g. the 'market-research → Mac App Store game' you described = IterationZ-ResearchAI feeding one of these.",
+    "repos": ["GamerZ-MirrorZ-Asteroids", "72-Daemons-Bound", "MirrorZ-GamerZ-Nertz", "MirrorZ-GamerZ-Retro-Spinoff-Tunics", "pyramid-temples", "Guama-Yotchi-Biti-Miner", "RPG-Life-Skillz-Gamified"]
+  }
+}

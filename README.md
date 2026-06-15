@@ -7,6 +7,18 @@ A self-hosted web dashboard for the [Hermes AI agent](https://github.com/NousRes
 
 ---
 
+> ## ☀️ New: Giga-Day
+> Turn a **Gig** — any interest, niche, problem, or passion — into a money-making
+> business / app / game in one day. Deep market research, a scored option spectrum
+> with simulated $/time, AI handoff prompts, and routing into your existing app
+> ecosystem. Zero-dependency, runs standalone:
+> ```bash
+> node giga-day/server.js   # → http://127.0.0.1:4173
+> ```
+> See **[giga-day/README.md](giga-day/README.md)**.
+
+---
+
 ## Highlights
 
 > **Chat via Gateway API** — Real-time streaming, tool call cards with JSON viewer, session resume, stop button, multi-profile support. Auto-fallback to CLI.

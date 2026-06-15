@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#0b201f" />
+  <title>Giga-Day — Gig → money, in a day</title>
+  <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/css/app.css" />
+</head>
+<body>
+  <header id="topbar">
+    <div class="brand">
+      <span class="brand-mark">☀️</span>
+      <div>
+        <div class="brand-name">Giga-Day</div>
+        <div class="brand-sub">Turn a Gig into money — in a day.</div>
+      </div>
+    </div>
+    <nav class="nav">
+      <button class="nav-link active" data-view="forge">Forge</button>
+      <button class="nav-link" data-view="library">Library</button>
+      <button class="nav-link" data-view="ecosystem">Ecosystem</button>
+    </nav>
+    <div class="topbar-right">
+      <span class="status-dot" id="status-dot" title="server"></span>
+      <button class="icon-btn" id="theme-toggle" title="Toggle theme">🌙</button>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- FORGE -->
+    <section id="view-forge" class="view active">
+      <div class="forge-hero">
+        <h1>What's the <span class="accent">Gig</span>?</h1>
+        <p class="lede">Any interest, niche, problem, or passion. Drop it in — Giga-Day researches the
+          market, lays out a spectrum of money-making options with simulated dollars &amp; timeframes,
+          and hands off battle-ready prompts to your agents.</p>
+      </div>
+
+      <form id="gig-form" class="gig-form card">
+        <div class="field span2">
+          <label for="f-title">The Gig <span class="req">*</span></label>
+          <input id="f-title" name="title" placeholder="e.g. retro pixel roguelike for the Mac App Store" autocomplete="off" required />
+        </div>
+        <div class="field">
+          <label for="f-problem">Problem it solves</label>
+          <input id="f-problem" name="problem" placeholder="what pain does it kill?" autocomplete="off" />
+        </div>
+        <div class="field">
+          <label for="f-passion">Your edge / passion</label>
+          <input id="f-passion" name="passion" placeholder="why you, why now" autocomplete="off" />
+        </div>
+        <div class="field">
+          <label for="f-audience">Beachhead audience</label>
+          <input id="f-audience" name="audience" placeholder="who buys first" autocomplete="off" />
+        </div>
+        <div class="field">
+          <label for="f-category">Category (auto if blank)</label>
+          <select id="f-category" name="category">
+            <option value="">— auto-detect —</option>
+            <option value="game">Game / Interactive</option>
+            <option value="app">App / SaaS / Tool</option>
+            <option value="content">Content / Media</option>
+            <option value="maker">Physical / Maker</option>
+            <option value="service">Service / Agency</option>
+            <option value="commerce">Commerce / Marketplace</option>
+            <option value="education">Education / Info</option>
+          </select>
+        </div>
+        <div class="form-actions span2">
+          <div class="depth-toggle" role="group" aria-label="research depth">
+            <button type="button" class="depth active" data-depth="loose">Loose</button>
+            <button type="button" class="depth" data-depth="deep">Deep</button>
+          </div>
+          <button type="submit" class="btn btn-primary" id="forge-btn">☀️ Forge the Day</button>
+        </div>
+      </form>
+
+      <div id="forge-result" class="forge-result"></div>
+    </section>
+
+    <!-- LIBRARY -->
+    <section id="view-library" class="view">
+      <h2 class="view-title">Gig Library</h2>
+      <div id="library-list" class="library-list"></div>
+    </section>
+
+    <!-- ECOSYSTEM -->
+    <section id="view-ecosystem" class="view">
+      <h2 class="view-title">Your Ecosystem <span class="muted">— who picks up the baton</span></h2>
+      <p class="lede">Giga-Day is the deep researcher &amp; decision forge. It hands finished gigs up to the
+        apps you already have. This map is built from your real GitHub repos.</p>
+      <div id="ecosystem-map" class="ecosystem-map"></div>
+    </section>
+  </main>
+
+  <div id="toast" class="toast"></div>
+
+  <script type="module" src="/js/app.mjs"></script>
+</body>
+</html>

@@ -1,0 +1,17 @@
+{
+  "name": "giga-day",
+  "version": "0.1.0",
+  "description": "Turn a Gig — any interest, niche, problem, or passion — into a money-making business/app/game in one day. Deep market research, an option spectrum with simulated $/time, AI handoff prompts, and routing into your existing app ecosystem.",
+  "type": "module",
+  "main": "server.js",
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node server.js",
+    "test": "node --test"
+  },
+  "keywords": ["giga-day", "market-research", "business-builder", "indie-hacker", "hermes"],
+  "license": "MIT"
+}

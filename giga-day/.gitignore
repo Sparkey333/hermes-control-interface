@@ -1,0 +1,4 @@
+# Runtime store (local gig data + outbox). Source & ecosystem map are committed.
+data/store.json
+node_modules/
+*.log
