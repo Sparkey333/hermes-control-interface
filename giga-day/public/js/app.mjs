@@ -43,6 +43,7 @@ function switchView(name) {
   $$('.view').forEach((v) => v.classList.toggle('active', v.id === `view-${name}`));
   if (name === 'library') loadLibrary();
   if (name === 'ecosystem') loadEcosystem();
+  if (name === 'momentum') loadMomentum();
 }
 $('#theme-toggle').addEventListener('click', () => {
   const cur = document.documentElement.getAttribute('data-theme');
@@ -300,6 +301,179 @@ async function reopenGig(id) {
     $('#f-audience').value = x.gig.audience || '';
     renderExploration(x);
   } catch (err) { toast('Error: ' + err.message); }
+}
+
+// ============================================================
+// MOMENTUM — prioritized cross-project backlog + maturity pipeline
+// ============================================================
+const STAGE_META = {
+  design: { icon: '✏️', label: 'Design' }, iterate: { icon: '🔁', label: 'Iterate' },
+  package: { icon: '📦', label: 'Package' }, validate: { icon: '🔎', label: 'Validate' },
+  launch: { icon: '🚀', label: 'Launch' }, beyond: { icon: '🌟', label: 'Beyond' },
+};
+const SOURCE_ICON = { code: '💻', file: '📄', log: '📋', manual: '✍️', test: '🧪', gig: '☀️' };
+
+async function loadMomentum() {
+  const board = await api('/api/momentum?workOrders=5').catch((e) => { toast('Error: ' + e.message); return null; });
+  if (!board) return;
+  state.momentum = board;
+  renderMoStats(board.stats);
+  renderWorkOrders(board.nextWorkOrders);
+  renderProjects(board.rankedProjects);
+  renderQueue(board.queue, board.rankedProjects);
+}
+
+function renderMoStats(s) {
+  $('#mo-stats').innerHTML = [
+    ['Projects', s.projects], ['Open tasks', s.open], ['Blockers', s.blockers, s.blockers ? 'red' : ''],
+    ['Avg readiness', s.avgReadiness + '%'], ['Top project', s.topProject || '—', 'gold'],
+  ].map(([k, v, cls]) => `<div class="mo-stat"><div class="statlabel">${esc(k)}</div><div class="mo-stat-v ${cls || ''}">${esc(v)}</div></div>`).join('');
+}
+
+function renderWorkOrders(orders) {
+  const el = $('#mo-workorders');
+  if (!orders || !orders.length) { el.innerHTML = ''; return; }
+  el.innerHTML = `<div class="card">
+    <div class="section-head"><h3>🤖 Agent Work Orders</h3><span class="pill blue">keep agents spawning</span></div>
+    <p class="muted" style="font-size:12px;margin-bottom:10px">The top actionable items as ready-to-run agent briefs. Copy one into Claude Code / your agent to make progress now.</p>
+    ${orders.map((w, i) => `<div class="intent">
+      <span class="ico">${i + 1}</span>
+      <div class="body"><div class="to">→ ${esc(w.project)} · ${esc(STAGE_META[w.stage]?.label || w.stage)} · score ${w.score}</div>
+        <div class="sum">${esc(w.title)}</div></div>
+      <button class="btn btn-sm copybtn" data-wo="${esc(w.id)}">Copy prompt</button></div>`).join('')}
+  </div>`;
+  el.querySelectorAll('[data-wo]').forEach((btn) => btn.addEventListener('click', () => {
+    const wo = state.momentum.nextWorkOrders.find((x) => x.id === btn.dataset.wo);
+    if (wo) copy(wo.prompt, 'Work-order prompt copied');
+  }));
+}
+
+function renderProjects(projects) {
+  const el = $('#mo-projects');
+  el.innerHTML = `<div class="section-head"><h3>📊 Projects — top first</h3><span class="pill">${projects.length}</span></div>`;
+  projects.forEach((p, i) => {
+    const sm = STAGE_META[p.stage] || {};
+    const gate = p.stats.gate;
+    const card = document.createElement('div');
+    card.className = 'mo-project';
+    card.innerHTML = `
+      <div class="mo-project-top">
+        <span class="mo-rank">#${i + 1}</span>
+        <div class="mo-project-name">${esc(p.name)} <span class="chip">${esc(p.source)}</span></div>
+        <button class="pin-btn ${p.pin ? 'on' : ''}" title="Pin to top" data-pin="${esc(p.id)}">📌${p.pin ? ' ' + p.pin : ''}</button>
+        <span class="mo-score" title="project priority">${p.score}</span>
+      </div>
+      <div class="mo-stage">
+        <span class="stage-chip">${sm.icon || ''} ${esc(sm.label || p.stage)}</span>
+        <div class="readiness"><div class="readiness-bar" style="width:${p.stats.readiness}%"></div></div>
+        <span class="readiness-pct">${p.stats.readiness}%</span>
+      </div>
+      <div class="mo-gate">Gate ${gate.passed}/${gate.total}: ${gate.checks.map((c) => `<span class="gate-chip ${c.ok ? 'ok' : ''} ${c.auto ? 'auto' : 'manual'}" data-flag="${esc(c.key)}" data-pid="${esc(p.id)}" title="${c.auto ? 'auto' : 'click to toggle'}">${c.ok ? '✓' : '○'} ${esc(c.label)}${c.detail ? ' (' + esc(c.detail) + ')' : ''}</span>`).join('')}</div>
+      <div class="mo-controls">
+        ${p.scanPath ? `<button class="btn btn-sm" data-scan="${esc(p.id)}">💻 Scan code</button>` : ''}
+        <button class="btn btn-sm" data-iterate="${esc(p.id)}">🔁 Iterate (${p.iterations || 0})</button>
+        <button class="btn btn-sm" data-advance="${esc(p.id)}" ${gate.canAdvance ? '' : 'disabled title="gate not met"'}>⏭ Advance</button>
+        <span class="mo-open">${p.stats.open} open · ${p.stats.blockers} blockers</span>
+      </div>`;
+    el.appendChild(card);
+  });
+  // delegated controls
+  el.querySelectorAll('[data-pin]').forEach((b) => b.addEventListener('click', () => togglePin(b.dataset.pin)));
+  el.querySelectorAll('[data-scan]').forEach((b) => b.addEventListener('click', () => scanProject(b.dataset.scan)));
+  el.querySelectorAll('[data-iterate]').forEach((b) => b.addEventListener('click', () => iterate(b.dataset.iterate)));
+  el.querySelectorAll('[data-advance]').forEach((b) => b.addEventListener('click', () => advanceProject(b.dataset.advance)));
+  el.querySelectorAll('.gate-chip.manual').forEach((b) => b.addEventListener('click', () => toggleFlag(b.dataset.pid, b.dataset.flag, b.classList.contains('ok'))));
+}
+
+function renderQueue(queue, projects) {
+  const el = $('#mo-queue');
+  el.innerHTML = `<div class="section-head"><h3>🎯 The Mounting List</h3><span class="pill gold">${queue.length} open</span></div>`;
+  if (!queue.length) { el.innerHTML += '<div class="empty">No open tasks. Scan a project or push one.</div>'; return; }
+  let lastProject = null;
+  queue.forEach((t) => {
+    if (t.projectId !== lastProject) {
+      lastProject = t.projectId;
+      const h = document.createElement('div');
+      h.className = 'queue-group';
+      h.innerHTML = `<span class="queue-rank">#${t.projectRank}</span> ${esc(t.projectName)}`;
+      el.appendChild(h);
+    }
+    const row = document.createElement('div');
+    row.className = 'queue-row';
+    row.innerHTML = `
+      <span class="task-score" style="--s:${t.score}">${t.score}</span>
+      <div class="task-body">
+        <div class="task-title">${esc(t.title)}</div>
+        <div class="task-meta">${SOURCE_ICON[t.source] || '•'} ${esc(t.source)}${t.location ? ' · ' + esc(t.location) : ''} · ${esc(t.kind)} · I${t.impact}/E${t.effort}</div>
+      </div>
+      <button class="btn btn-sm task-done" data-done="${esc(t.id)}" title="Mark done">✓</button>`;
+    el.appendChild(row);
+  });
+  el.querySelectorAll('[data-done]').forEach((b) => b.addEventListener('click', () => completeTask(b.dataset.done)));
+}
+
+async function togglePin(pid) {
+  const p = state.momentum.rankedProjects.find((x) => x.id === pid);
+  const newPin = p && p.pin ? null : 1;
+  await api(`/api/projects/${encodeURIComponent(pid)}`, { method: 'PATCH', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ pin: newPin }) });
+  loadMomentum();
+}
+async function scanProject(pid) {
+  const r = await api(`/api/projects/${encodeURIComponent(pid)}/scan`, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ source: 'code' }) });
+  toast(`Scanned ${r.scanned} markers · ${r.added} new tasks`);
+  loadMomentum();
+}
+async function iterate(pid) {
+  const r = await api(`/api/projects/${encodeURIComponent(pid)}/iterate`, { method: 'POST' });
+  toast(`Iteration ${r.iterations}/${r.minIterations}` + (r.gate.canAdvance ? ' — gate met! ⏭' : ''));
+  loadMomentum();
+}
+async function advanceProject(pid) {
+  const r = await api(`/api/projects/${encodeURIComponent(pid)}/advance`, { method: 'POST' }).catch((e) => ({ ok: false, reason: e.message }));
+  toast(r.ok ? r.reason : '🚧 ' + r.reason);
+  loadMomentum();
+}
+async function toggleFlag(pid, flag, current) {
+  await api(`/api/projects/${encodeURIComponent(pid)}/flag`, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ flag, value: !current }) });
+  loadMomentum();
+}
+async function completeTask(tid) {
+  await api(`/api/tasks/${encodeURIComponent(tid)}`, { method: 'PATCH', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ status: 'done' }) });
+  loadMomentum();
+}
+
+$('#mo-refresh').addEventListener('click', loadMomentum);
+$('#mo-add-task').addEventListener('click', openTaskModal);
+
+function openTaskModal() {
+  const projects = state.momentum?.rankedProjects || [];
+  const m = document.createElement('div');
+  m.className = 'modal-overlay';
+  m.innerHTML = `<div class="modal-card">
+    <h3>Push a task</h3>
+    <select id="t-project">${projects.map((p) => `<option value="${esc(p.id)}">${esc(p.name)}</option>`).join('')}</select>
+    <input id="t-title" placeholder="What needs doing?" />
+    <div class="modal-row">
+      <select id="t-kind">${['feature', 'bug', 'chore', 'research', 'launch', 'idea'].map((k) => `<option>${k}</option>`).join('')}</select>
+      <select id="t-impact" title="impact">${[1, 2, 3, 4, 5].map((n) => `<option value="${n}" ${n === 3 ? 'selected' : ''}>impact ${n}</option>`).join('')}</select>
+      <select id="t-effort" title="effort">${[1, 2, 3, 4, 5].map((n) => `<option value="${n}" ${n === 3 ? 'selected' : ''}>effort ${n}</option>`).join('')}</select>
+    </div>
+    <div class="modal-actions"><button class="btn btn-ghost" id="t-cancel">Cancel</button><button class="btn btn-primary" id="t-save">Push</button></div>
+  </div>`;
+  document.body.appendChild(m);
+  const close = () => m.remove();
+  m.addEventListener('click', (e) => { if (e.target === m) close(); });
+  $('#t-cancel', m).addEventListener('click', close);
+  $('#t-save', m).addEventListener('click', async () => {
+    const body = {
+      projectId: $('#t-project', m).value, title: $('#t-title', m).value.trim(),
+      kind: $('#t-kind', m).value, impact: +$('#t-impact', m).value, effort: +$('#t-effort', m).value,
+    };
+    if (!body.title) { toast('Give it a title'); return; }
+    await api('/api/tasks', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(body) });
+    close(); toast('Task pushed'); loadMomentum();
+  });
+  $('#t-title', m).focus();
 }
 
 // ============================================================

@@ -22,6 +22,7 @@
     </div>
     <nav class="nav">
       <button class="nav-link active" data-view="forge">Forge</button>
+      <button class="nav-link" data-view="momentum">Momentum</button>
       <button class="nav-link" data-view="library">Library</button>
       <button class="nav-link" data-view="ecosystem">Ecosystem</button>
     </nav>
@@ -81,6 +82,23 @@
       </form>
 
       <div id="forge-result" class="forge-result"></div>
+    </section>
+
+    <!-- MOMENTUM -->
+    <section id="view-momentum" class="view">
+      <div class="view-head">
+        <h2 class="view-title">Momentum <span class="muted">— what to work on next, across every project</span></h2>
+        <div class="view-actions">
+          <button class="btn btn-sm" id="mo-refresh">↻ Refresh</button>
+          <button class="btn btn-sm btn-primary" id="mo-add-task">＋ Task</button>
+        </div>
+      </div>
+      <div id="mo-stats" class="mo-stats"></div>
+      <div id="mo-workorders" class="section"></div>
+      <div class="mo-cols">
+        <div id="mo-projects" class="section"></div>
+        <div id="mo-queue" class="section"></div>
+      </div>
     </section>
 
     <!-- LIBRARY -->

@@ -93,6 +93,57 @@ prompt is how you replace them with cited figures.
 | `POST /api/gigs/:id/commit` | choose a vehicle → prompts, plan, intents (queued to outbox) |
 | `POST /api/forge` | one-shot: explore + auto-commit to the recommended vehicle |
 | `GET /api/outbox` | the queued outbound intents |
+| `GET /api/momentum` | the full prioritization board (projects, queue, work-orders, stats) |
+| `GET /api/next?n=` | just the top N agent work-orders (the keep-agents-working feed) |
+| `GET /api/projects` | ranked projects with scores, stage, readiness, gate |
+| `POST /api/projects` | manually push a project |
+| `PATCH /api/projects/:id` | edit pin / impact / stage / iterations / flags |
+| `POST /api/projects/:id/scan` | ingest tasks from `code` / `file` / `log` |
+| `POST /api/projects/:id/iterate` | log a review iteration (toward the ≥7 gate) |
+| `POST /api/projects/:id/flag` | toggle a lifecycle gate flag |
+| `POST /api/projects/:id/advance` | advance the maturity stage (respects gates) |
+| `GET /api/tasks` · `POST /api/tasks` · `PATCH /api/tasks/:id` | the backlog |
+
+---
+
+## Momentum — what to work on next, across every project
+
+The **Momentum** tab is the cross-project brain the NEXT app / command center can
+read from. It answers one question continuously: *what should an agent do next?*
+
+- **Projects, top first.** Every project (your ecosystem repos + forged gigs + the
+  two local repos) is scored on strategic impact, momentum, stage leverage (near a
+  value gate ⇒ push harder), and readiness — minus a penalty for open blockers.
+  Pin anything to force it to the top.
+- **The mounting list.** A project-major queue: the top project's tasks
+  (highest-impact first), then the next project's, on down — exactly the ordering
+  you asked for. A second lens (`highestImpact`) flattens it to "best anywhere".
+- **Pushable from anywhere.** Tasks come from the **dashboard** (manual), **code**
+  (TODO/FIXME/HACK/XXX/BUG comments), **files** (unchecked `- [ ]` in markdown
+  plans), and **logs** (ERROR/WARN/FAIL lines). Re-scans dedup automatically.
+- **The maturity pipeline.** Each project climbs:
+  **Design → Iterate (≥7 review loops) → Package (85%) → Validate (95%) → Broad
+  Launch (95→100%) → Success & Beyond.** Each stage has gates; a project can't
+  advance until they pass (e.g. iterate needs ≥7 iterations *and* zero open
+  blockers). Readiness % is derived from gates met, so the number always means
+  something.
+- **Keep agents spawning.** `GET /api/next` returns the top items as ready-to-run
+  **work-orders** — each a complete agent brief (project context, stage playbook,
+  definition of done, the next gate to clear). Pipe them to Claude Code / your
+  orchestrator to keep work flowing without a human in the loop for every step.
+
+Nothing here blocks other tools: it reads files and serves JSON on localhost. The
+NEXT app stays the owner of *doing*; Momentum just tells it what's most worth doing.
+
+### Momentum code map
+
+| Path | Role |
+|------|------|
+| `engine/pipeline.mjs` | Maturity stages, gates, readiness, advance logic |
+| `engine/backlog.mjs`  | Task model + impact-aware (ICE + stage-fit) scoring |
+| `engine/projects.mjs` | Project registry, seeding, priority scoring, ranking |
+| `engine/sources.mjs`  | Code / file / log scanners (push tasks from anywhere) |
+| `engine/momentum.mjs` | Orchestrator: board, project-major queue, work-orders |
 
 ---
 

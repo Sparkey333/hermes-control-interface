@@ -9,6 +9,11 @@ import { dirname, join, normalize, extname } from 'node:path';
 
 import { makeGig, explore, commit, forge } from './engine/forge.mjs';
 import { loadEcosystem } from './engine/handoff.mjs';
+import { resolveProjects, rankProjects } from './engine/projects.mjs';
+import { buildBoard } from './engine/momentum.mjs';
+import { normalizeTask, mergeTasks } from './engine/backlog.mjs';
+import { scanCode, scanPlanFiles, scanLog } from './engine/sources.mjs';
+import { advance, gateStatus, computeReadiness, MIN_ITERATIONS } from './engine/pipeline.mjs';
 
 const __dir = dirname(fileURLToPath(import.meta.url));
 const PUBLIC = join(__dir, 'public');
@@ -19,21 +24,35 @@ const PORT = Number(process.env.GIGA_DAY_PORT || 4173);
 const HOST = process.env.GIGA_DAY_HOST || '127.0.0.1';
 
 // ---- tiny JSON store --------------------------------------------------------
+const EMPTY_DB = { gigs: [], outbox: [], projects: [], tasks: [] };
 function ensureStore() {
   if (!existsSync(DATA_DIR)) mkdirSync(DATA_DIR, { recursive: true });
-  if (!existsSync(STORE)) writeFileSync(STORE, JSON.stringify({ gigs: [], outbox: [] }, null, 2));
+  if (!existsSync(STORE)) writeFileSync(STORE, JSON.stringify(EMPTY_DB, null, 2));
 }
 function load() {
   ensureStore();
   try {
-    return JSON.parse(readFileSync(STORE, 'utf8'));
+    return { ...EMPTY_DB, ...JSON.parse(readFileSync(STORE, 'utf8')) };
   } catch {
-    return { gigs: [], outbox: [] };
+    return { ...EMPTY_DB };
   }
 }
 function save(db) {
   ensureStore();
   writeFileSync(STORE, JSON.stringify(db, null, 2));
+}
+
+// Resolved project list: ecosystem + gigs + local seeds, under persisted edits.
+function resolved(db) {
+  return resolveProjects(loadEcosystem(), db.gigs, db.projects);
+}
+// Upsert a persisted override record for a project id (partial patch).
+function patchProject(db, pid, patch) {
+  let rec = db.projects.find((p) => p.id === pid);
+  if (!rec) { rec = { id: pid }; db.projects.push(rec); }
+  if (patch.flags) rec.flags = { ...(rec.flags || {}), ...patch.flags };
+  for (const [k, v] of Object.entries(patch)) { if (k !== 'flags') rec[k] = v; }
+  return rec;
 }
 
 // ---- helpers ----------------------------------------------------------------
@@ -170,6 +189,136 @@ async function api(req, res, url) {
     db.outbox.unshift(...result.committed.intents.map((i) => ({ ...i, gigTitle: stored.title, createdAt: new Date().toISOString() })));
     save(db);
     return sendJson(res, 200, result);
+  }
+
+  // ===== Momentum: prioritized cross-project backlog + maturity pipeline =====
+
+  // The full board: ranked projects, the project-major queue, highest-impact lens,
+  // next agent work-orders, and stats. This is what the NEXT app reads.
+  if (req.method === 'GET' && path === '/api/momentum') {
+    const db = load();
+    const n = Math.max(1, Math.min(20, Number(q.workOrders || 5)));
+    return sendJson(res, 200, buildBoard({ projects: resolved(db), tasks: db.tasks }, { workOrderCount: n }));
+  }
+
+  // Just the agent feed — top N work-orders to keep agents spawning.
+  if (req.method === 'GET' && path === '/api/next') {
+    const db = load();
+    const n = Math.max(1, Math.min(20, Number(q.n || 5)));
+    const board = buildBoard({ projects: resolved(db), tasks: db.tasks }, { workOrderCount: n });
+    return sendJson(res, 200, { workOrders: board.nextWorkOrders, topProject: board.stats.topProject });
+  }
+
+  if (req.method === 'GET' && path === '/api/projects') {
+    const db = load();
+    return sendJson(res, 200, { projects: rankProjects(resolved(db), db.tasks) });
+  }
+
+  // Manually push a new project.
+  if (req.method === 'POST' && path === '/api/projects') {
+    const body = await readBody(req);
+    if (!body.name) return sendJson(res, 400, { error: 'name is required' });
+    const db = load();
+    const pid = 'proj_manual_' + Date.now().toString(36);
+    db.projects.push({
+      id: pid, name: String(body.name).trim(), source: 'manual', repo: body.repo || null,
+      impact: Math.max(1, Math.min(5, Number(body.impact || 3))), pin: body.pin ?? null,
+      stage: body.stage || 'design', iterations: 0, scanPath: body.scanPath || null,
+      flags: body.flags || {}, createdAt: new Date().toISOString(),
+    });
+    save(db);
+    return sendJson(res, 201, { project: db.projects.find((p) => p.id === pid) });
+  }
+
+  // /api/projects/:id and sub-actions
+  const pm = path.match(/^\/api\/projects\/([^/]+)(\/[a-z]+)?$/);
+  if (pm) {
+    const pid = decodeURIComponent(pm[1]);
+    const sub = pm[2];
+    const db = load();
+    const proj = resolved(db).find((p) => p.id === pid);
+    if (!proj) return sendJson(res, 404, { error: 'project not found' });
+
+    if (req.method === 'PATCH' && !sub) {
+      const body = await readBody(req);
+      const allowed = ['pin', 'impact', 'stage', 'iterations', 'flags', 'name'];
+      const patch = Object.fromEntries(Object.entries(body).filter(([k]) => allowed.includes(k)));
+      patchProject(db, pid, patch);
+      save(db);
+      const updated = resolved(db).find((p) => p.id === pid);
+      return sendJson(res, 200, { project: updated, readiness: computeReadiness(updated, db.tasks.filter((t) => t.projectId === pid)) });
+    }
+
+    // Log a review/iteration cycle.
+    if (req.method === 'POST' && sub === '/iterate') {
+      const rec = patchProject(db, pid, { iterations: (proj.iterations || 0) + 1 });
+      save(db);
+      const mine = db.tasks.filter((t) => t.projectId === pid);
+      return sendJson(res, 200, { iterations: rec.iterations, minIterations: MIN_ITERATIONS, gate: gateStatus({ ...proj, iterations: rec.iterations }, mine) });
+    }
+
+    // Toggle a lifecycle flag.
+    if (req.method === 'POST' && sub === '/flag') {
+      const body = await readBody(req);
+      if (!body.flag) return sendJson(res, 400, { error: 'flag is required' });
+      patchProject(db, pid, { flags: { [body.flag]: body.value !== false } });
+      save(db);
+      const updated = resolved(db).find((p) => p.id === pid);
+      const mine = db.tasks.filter((t) => t.projectId === pid);
+      return sendJson(res, 200, { project: updated, readiness: computeReadiness(updated, mine), gate: gateStatus(updated, mine) });
+    }
+
+    // Attempt to advance the maturity stage (respects gates).
+    if (req.method === 'POST' && sub === '/advance') {
+      const mine = db.tasks.filter((t) => t.projectId === pid);
+      const result = advance(proj, mine);
+      if (result.ok) { patchProject(db, pid, { stage: result.stage }); save(db); }
+      return sendJson(res, result.ok ? 200 : 409, result);
+    }
+
+    // Scan a source (code/file/log) and merge the resulting tasks.
+    if (req.method === 'POST' && sub === '/scan') {
+      const body = await readBody(req);
+      const source = body.source || 'code';
+      let drafts = [];
+      if (source === 'code') drafts = scanCode(body.path || proj.scanPath, pid);
+      else if (source === 'file') drafts = scanPlanFiles(body.path || proj.scanPath, pid);
+      else if (source === 'log') drafts = scanLog(body.text || '', pid);
+      else return sendJson(res, 400, { error: 'source must be code, file, or log' });
+      const { added, all } = mergeTasks(db.tasks, drafts);
+      db.tasks = all;
+      save(db);
+      return sendJson(res, 200, { scanned: drafts.length, added: added.length, tasks: added, scannable: !!proj.scanPath });
+    }
+  }
+
+  // ===== Tasks =====
+  if (req.method === 'GET' && path === '/api/tasks') {
+    const db = load();
+    const list = q.project ? db.tasks.filter((t) => t.projectId === q.project) : db.tasks;
+    return sendJson(res, 200, { tasks: list });
+  }
+  if (req.method === 'POST' && path === '/api/tasks') {
+    const body = await readBody(req);
+    if (!body.projectId) return sendJson(res, 400, { error: 'projectId is required' });
+    const db = load();
+    const task = normalizeTask({ ...body, source: body.source || 'manual' });
+    db.tasks.push(task);
+    save(db);
+    return sendJson(res, 201, { task });
+  }
+  const tm = path.match(/^\/api\/tasks\/([^/]+)$/);
+  if (tm && req.method === 'PATCH') {
+    const tid = decodeURIComponent(tm[1]);
+    const db = load();
+    const task = db.tasks.find((t) => t.id === tid);
+    if (!task) return sendJson(res, 404, { error: 'task not found' });
+    const body = await readBody(req);
+    for (const k of ['status', 'impact', 'effort', 'confidence', 'kind', 'stage', 'title', 'blocker']) {
+      if (body[k] !== undefined) task[k] = body[k];
+    }
+    save(db);
+    return sendJson(res, 200, { task });
   }
 
   return sendJson(res, 404, { error: 'unknown endpoint', path });
